@@ -79,6 +79,29 @@ describe("overlays", () => {
     expect(overlayBoxes(synthetic, { includeUncertain: true }).map((b) => b.kind)).toEqual(["uncertain", "flag"]);
   });
 
+  test("coarse model boxes snap cleanly to overlapping deterministic pixel-diff regions", () => {
+    const synthetic = {
+      imagePath: "docs/img/cluster-settings.png",
+      status: "scored",
+      decision: { band: "flag", probability: 0.99, reason: "flag", escalatedDueToFailure: false },
+      probability: 0.99,
+      deterministic: {
+        pixelDiff: {
+          regions: [
+            { box: { top: 0.608, left: 0.688, bottom: 0.672, right: 0.945 }, changedPixels: 5671 },
+            { box: { top: 0.608, left: 0.669, bottom: 0.672, right: 0.677 }, changedPixels: 61 },
+          ],
+        },
+      },
+      checks: [
+        { key: "changed_label", probability: 0.99, box: { top: 0.595, left: 0.697, bottom: 0.673, right: 0.832 }, boxConfidence: 0.32, decision: { band: "flag" } },
+      ],
+    } as unknown as VisualDriftResult;
+    const boxes = overlayBoxes(synthetic);
+    expect(boxes).toHaveLength(1);
+    expect(boxes[0]!.box).toEqual({ top: 0.608, left: 0.688, bottom: 0.672, right: 0.945 });
+  });
+
   test("annotated PNG keeps the capture size and burns in red box edges", async () => {
     const { result, fresh } = await stubVisual("lantern-region-truncated", "docs/img/deploy-form.png");
     const out = decodePng(annotatePng(fresh, result));

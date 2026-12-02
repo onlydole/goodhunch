@@ -29,6 +29,35 @@ function boxArea(box: BoxCoordinates): number {
   return Math.max(0, box.right - box.left) * Math.max(0, box.bottom - box.top);
 }
 
+function snapBoxToDiffRegions(
+  box: BoxCoordinates,
+  regions: readonly { readonly box: BoxCoordinates; readonly changedPixels: number }[],
+): BoxCoordinates {
+  if (regions.length === 0) return box;
+  const pad = 0.015;
+  const intersecting = regions.filter(
+    (r) =>
+      r.box.left <= box.right + pad &&
+      r.box.right >= box.left - pad &&
+      r.box.top <= box.bottom + pad &&
+      r.box.bottom >= box.top - pad,
+  );
+  if (intersecting.length === 0) return box;
+  const maxPx = Math.max(...intersecting.map((r) => r.changedPixels));
+  const significant = intersecting.filter((r) => r.changedPixels >= Math.max(150, maxPx * 0.1));
+  const chosen = significant.length > 0 ? significant : intersecting;
+  const union: BoxCoordinates = {
+    top: Math.min(...chosen.map((r) => r.box.top)),
+    left: Math.min(...chosen.map((r) => r.box.left)),
+    bottom: Math.max(...chosen.map((r) => r.box.bottom)),
+    right: Math.max(...chosen.map((r) => r.box.right)),
+  };
+  const baseArea = boxArea(box);
+  const unionArea = boxArea(union);
+  if (baseArea > 0 && unionArea > baseArea * 2.2) return box;
+  return union;
+}
+
 function boxesHeavilyOverlap(a: BoxCoordinates, b: BoxCoordinates): boolean {
   const ix = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
   const iy = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
@@ -50,24 +79,30 @@ export function overlayBoxes(result: VisualDriftResult, options: OverlayOptions 
       ? locatedAll.filter((c) => c.decision.band !== "uncertain")
       : locatedAll;
 
-  const sortedDesc = [...filtered].sort((a, b) => b.probability - a.probability);
+  const diffRegions = result.deterministic.pixelDiff?.regions ?? [];
+  const sortedDesc = [...filtered]
+    .sort((a, b) => b.probability - a.probability)
+    .map((check) => ({
+      check,
+      box: snapBoxToDiffRegions(check.box!, diffRegions),
+    }));
   const kept: typeof sortedDesc = [];
-  for (const check of sortedDesc) {
-    const duplicate = kept.some((k) => k.decision.band === check.decision.band && boxesHeavilyOverlap(k.box!, check.box!));
-    if (!duplicate) kept.push(check);
+  for (const item of sortedDesc) {
+    const duplicate = kept.some((k) => k.check.decision.band === item.check.decision.band && boxesHeavilyOverlap(k.box, item.box));
+    if (!duplicate) kept.push(item);
   }
   kept.reverse();
 
   const out: OverlayBox[] = [];
   const drawPixelDiff = options.includePixelDiff === true || (options.includePixelDiff === undefined && kept.length === 0);
   if (drawPixelDiff) {
-    for (const region of result.deterministic.pixelDiff?.regions ?? []) {
+    for (const region of diffRegions) {
       out.push({ box: region.box, label: `pixel diff ${region.changedPixels}px`, kind: "pixel-diff" });
     }
   }
-  for (const check of kept) {
+  for (const { check, box } of kept) {
     out.push({
-      box: check.box!,
+      box,
       label: `${VISUAL_CHECK_LABELS[check.key]} p ${check.probability.toFixed(2)}`,
       kind: check.decision.band,
     });
