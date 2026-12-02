@@ -1,6 +1,6 @@
 # Unseen open source scale audit
 
-Every tool in `jev-oss` passed its own fixtures and regression cohorts before we ran this check. To see how the tools hold up on projects they had never seen during development, we ran all three live on `jev-1.14.0` across 364 real pull requests and published security advisories from 11 active open source repositories.
+Every tool in `jev-oss` passed its own fixtures and regression cohorts before we ran this check. To see how the tools hold up on projects they had never seen during development, we ran all three live on `jev-1.14.0` across 364 real pull requests and published security advisories from 12 active open source repositories.
 
 Total live Jev spend across all 364 items was **$0.1145**.
 

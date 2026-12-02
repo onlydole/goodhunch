@@ -2,7 +2,7 @@
 
 Maintainers built open source because they love making great software, and right now too many of them spend their evenings sorting through AI-generated security reports, unreviewed dependency bumps, and pull requests that left the docs behind. You shouldn't have to absorb that flood bare-handed, and you shouldn't have to pay a SaaS subscription or hand your PR threads over to chatty bots just to keep up.
 
-`jev-oss` is a set of small, deterministic-first GitHub tools you can run, inspect, and trust, so you can spend your time back on the project itself. Plain code runs every check it can prove on its own. When a call still needs judgment, each tool asks TypeSafe AI's Jev a handful of narrow yes-or-no questions in parallel and gets back probabilities and bounding boxes instead of prose. At $0.042 per million input tokens with free output, running all three checks across 364 real pull requests and security advisories from 11 open source projects cost eleven cents total.
+`jev-oss` is a set of small, deterministic-first GitHub tools you can run, inspect, and trust, so you can spend your time back on the project itself. Plain code runs every check it can prove on its own. When a call still needs judgment, each tool asks TypeSafe AI's Jev a handful of narrow yes-or-no questions in parallel and gets back probabilities and bounding boxes instead of prose. At $0.042 per million input tokens with free output, running all three checks across 364 real pull requests and security advisories from 12 open source projects cost eleven cents total.
 
 None of these tools posts model-written comments to a GitHub thread. Every run writes structured JSON, fixed Markdown checklists, check annotations, and annotated screenshots.
 

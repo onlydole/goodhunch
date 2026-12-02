@@ -12,8 +12,10 @@ export interface OverlayBox {
 }
 
 export interface OverlayOptions {
-  /** Draw the deterministic pixel-diff regions as thin amber boxes. Default true. */
+  /** Draw deterministic pixel-diff boxes. Defaults to fallback only when no model check has a box. */
   readonly includePixelDiff?: boolean;
+  /** Draw uncertain boxes even when a higher-priority flag box is already present. Default false. */
+  readonly includeUncertain?: boolean;
   /** Draw located boxes for checks that routed to `clear`. Default false. */
   readonly includeClear?: boolean;
   readonly caption?: string;
@@ -23,21 +25,50 @@ const RED = "#e5132b";
 const REVIEW_AMBER = "#d97706";
 const AMBER = "#f59e0b";
 
+function boxArea(box: BoxCoordinates): number {
+  return Math.max(0, box.right - box.left) * Math.max(0, box.bottom - box.top);
+}
+
+function boxesHeavilyOverlap(a: BoxCoordinates, b: BoxCoordinates): boolean {
+  const ix = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+  const iy = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  const inter = ix * iy;
+  if (inter <= 0) return false;
+  const areaA = boxArea(a);
+  const areaB = boxArea(b);
+  const minArea = Math.min(areaA, areaB);
+  const union = areaA + areaB - inter;
+  return (union > 0 && inter / union >= 0.5) || (minArea > 0 && inter / minArea >= 0.75);
+}
+
 export function overlayBoxes(result: VisualDriftResult, options: OverlayOptions = {}): OverlayBox[] {
+  const locatedAll = (result.checks ?? [])
+    .filter((c) => c.box !== null && (options.includeClear === true || c.decision.band !== "clear"));
+  const hasFlags = locatedAll.some((c) => c.decision.band === "flag");
+  const filtered =
+    hasFlags && options.includeUncertain !== true
+      ? locatedAll.filter((c) => c.decision.band !== "uncertain")
+      : locatedAll;
+
+  const sortedDesc = [...filtered].sort((a, b) => b.probability - a.probability);
+  const kept: typeof sortedDesc = [];
+  for (const check of sortedDesc) {
+    const duplicate = kept.some((k) => k.decision.band === check.decision.band && boxesHeavilyOverlap(k.box!, check.box!));
+    if (!duplicate) kept.push(check);
+  }
+  kept.reverse();
+
   const out: OverlayBox[] = [];
-  if (options.includePixelDiff !== false) {
+  const drawPixelDiff = options.includePixelDiff === true || (options.includePixelDiff === undefined && kept.length === 0);
+  if (drawPixelDiff) {
     for (const region of result.deterministic.pixelDiff?.regions ?? []) {
       out.push({ box: region.box, label: `pixel diff ${region.changedPixels}px`, kind: "pixel-diff" });
     }
   }
-  const located = (result.checks ?? [])
-    .filter((c) => c.box !== null && (options.includeClear === true || c.decision.band !== "clear"))
-    .sort((a, b) => a.probability - b.probability);
-  for (const check of located) {
-    const confidence = check.boxConfidence === null ? "" : ` box ${check.boxConfidence.toFixed(2)}`;
+  for (const check of kept) {
     out.push({
       box: check.box!,
-      label: `${VISUAL_CHECK_LABELS[check.key]} p ${check.probability.toFixed(2)}${confidence}`,
+      label: `${VISUAL_CHECK_LABELS[check.key]} p ${check.probability.toFixed(2)}`,
       kind: check.decision.band,
     });
   }
@@ -69,9 +100,13 @@ export class LabelLayout {
   constructor(private readonly width: number, private readonly height: number) {}
 
   place(px: PixelBox, labelWidth: number, labelHeight: number): { x: number; y: number } {
-    const x = Math.max(0, Math.min(px.x, Math.max(0, this.width - labelWidth)));
-    const preferred = px.y - labelHeight - 3 >= 0 ? px.y - labelHeight - 3 : px.y + 3;
+    const edge = this.width >= labelWidth + 8 ? 4 : 0;
+    const maxX = Math.max(0, this.width - labelWidth - edge);
+    const x = Math.max(edge, Math.min(px.x, maxX));
     const maxY = Math.max(0, this.height - labelHeight);
+    const above = px.y - labelHeight - 3;
+    const below = px.y + px.height + 3;
+    const preferred = above >= 0 ? above : below <= maxY ? below : Math.min(px.y + 3, maxY);
     let y = Math.min(preferred, maxY);
     const fits = (candY: number): boolean =>
       candY >= 0 && candY <= maxY && !this.placed.some((p) => overlaps(p, { x, y: candY, width: labelWidth, height: labelHeight }));
@@ -142,8 +177,8 @@ export function renderSvgOverlay(fresh: Uint8Array, result: VisualDriftResult, o
   for (const item of overlayBoxes(result, options)) {
     const px = padBox(toPixelBox(item.box, width, height), item.kind === "pixel-diff" ? 1 : DRAW_PAD, width, height);
     const color = item.kind === "pixel-diff" ? AMBER : item.kind === "uncertain" ? REVIEW_AMBER : RED;
-    const stroke = item.kind === "pixel-diff" ? 1.5 : 3;
-    const dash = item.kind === "pixel-diff" ? ` stroke-dasharray="3 3"` : item.kind === "uncertain" ? ` stroke-dasharray="8 4"` : "";
+    const stroke = item.kind === "pixel-diff" ? 1.5 : 2;
+    const dash = item.kind === "pixel-diff" ? ` stroke-dasharray="3 3"` : item.kind === "uncertain" ? ` stroke-dasharray="6 4"` : "";
     parts.push(
       `<rect x="${px.x}" y="${px.y}" width="${px.width}" height="${px.height}" fill="none" stroke="${color}" stroke-width="${stroke}"${dash} shape-rendering="crispEdges"/>`,
     );
@@ -202,8 +237,8 @@ export function annotatePng(fresh: Uint8Array, result: VisualDriftResult, option
       continue;
     }
     const color = item.kind === "uncertain" ? reviewAmber : red;
-    if (item.kind === "uncertain") dashedRect(canvas, px, color, 3, 8, 4);
-    else canvas.strokeRect(px.x, px.y, px.width, px.height, color, 3);
+    if (item.kind === "uncertain") dashedRect(canvas, px, color, 2, 6, 4);
+    else canvas.strokeRect(px.x, px.y, px.width, px.height, color, 2);
     const text = `${item.kind} ${item.label}`;
     const scale = 1;
     const labelWidth = measureText(text, scale) + 8;

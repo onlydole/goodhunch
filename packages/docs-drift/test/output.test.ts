@@ -51,11 +51,32 @@ describe("overlays", () => {
     expect(svg).not.toContain("<test>");
   });
 
-  test("overlay boxes skip clear checks unless asked", async () => {
+  test("overlay boxes omit pixel-diff clutter when model boxes exist, and deduplicate overlaps", async () => {
     const { result } = await stubVisual("beacon-muted-contrast", "docs/img/status.png");
-    const kinds = overlayBoxes(result).map((b) => b.kind);
-    expect(kinds.filter((k) => k === "pixel-diff").length).toBe(result.deterministic.pixelDiff!.regions.length);
-    expect(kinds.filter((k) => k !== "pixel-diff")).toEqual(["flag"]);
+    expect(overlayBoxes(result).map((b) => b.kind)).toEqual(["flag"]);
+    const withDiff = overlayBoxes(result, { includePixelDiff: true }).map((b) => b.kind);
+    expect(withDiff.filter((k) => k === "pixel-diff").length).toBe(result.deterministic.pixelDiff!.regions.length);
+    expect(withDiff.filter((k) => k !== "pixel-diff")).toEqual(["flag"]);
+  });
+
+  test("overlay boxes suppress secondary uncertain boxes and overlapping same-band duplicates", () => {
+    const synthetic = {
+      imagePath: "docs/img/overview.png",
+      status: "scored",
+      decision: { band: "flag", probability: 1, reason: "flag", escalatedDueToFailure: false },
+      probability: 1,
+      deterministic: { pixelDiff: { regions: [{ box: { top: 0.1, left: 0.1, bottom: 0.2, right: 0.2 }, changedPixels: 50 }] } },
+      checks: [
+        { key: "layout_shift", probability: 1.0, box: { top: 0.1, left: 0.25, bottom: 0.45, right: 0.95 }, boxConfidence: 0.18, decision: { band: "flag" } },
+        { key: "changed_label", probability: 0.97, box: { top: 0.11, left: 0.26, bottom: 0.44, right: 0.94 }, boxConfidence: 0.25, decision: { band: "flag" } },
+        { key: "contrast_regression", probability: 0.44, box: { top: 0.12, left: 0.25, bottom: 0.4, right: 0.95 }, boxConfidence: 0.06, decision: { band: "uncertain" } },
+      ],
+    } as unknown as VisualDriftResult;
+    const boxes = overlayBoxes(synthetic);
+    expect(boxes).toHaveLength(1);
+    expect(boxes[0]!.kind).toBe("flag");
+    expect(boxes[0]!.label).toBe("Layout shift p 1.00");
+    expect(overlayBoxes(synthetic, { includeUncertain: true }).map((b) => b.kind)).toEqual(["uncertain", "flag"]);
   });
 
   test("annotated PNG keeps the capture size and burns in red box edges", async () => {
