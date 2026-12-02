@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createStubJevRunner } from "@jev-oss/core";
+import { createStubJevRunner } from "@goodhunch/core";
 import { indexRepo, parseReport, verifyReport } from "../src/deterministic.ts";
 import { createFactsStubRunner, stubAnswer } from "../src/stub.ts";
 import { planTriage, triageReport } from "../src/triage.ts";

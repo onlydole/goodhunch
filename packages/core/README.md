@@ -1,8 +1,8 @@
-# @jev-oss/core
+# @goodhunch/core
 
-`@jev-oss/core` holds the pieces every tool in this repository shares. It wraps `@typesafe-ai/sdk` in a runner that returns errors as values, routes probabilities into three bands, scores a labeled replay, and finds which chunk of an input moved an answer.
+`@goodhunch/core` holds the pieces every tool in this repository shares. It wraps `@typesafe-ai/sdk` in a runner that returns errors as values, routes probabilities into three bands, scores a labeled replay, and finds which chunk of an input moved an answer.
 
-The package has no CLI. `@jev-oss/docs-drift`, `@jev-oss/sec-triage`, and `@jev-oss/supply-chain` import it from the workspace, and it isn't published to npm.
+The package has no CLI. `@goodhunch/docs-drift`, `@goodhunch/sec-triage`, and `@goodhunch/supply-chain` import it from the workspace, and it isn't published to npm.
 
 ## What it exports
 
@@ -33,7 +33,7 @@ import {
   decideOnFailure,
   noul,
   type JevRunner,
-} from "@jev-oss/core";
+} from "@goodhunch/core";
 
 const thresholds = { low: 0.3, high: 0.7 };
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createStubJevRunner, type JevRunner, type JevRunnerOptions, type Questions, type SystemOneRequest } from "@jev-oss/core";
+import { createStubJevRunner, type JevRunner, type JevRunnerOptions, type Questions, type SystemOneRequest } from "@goodhunch/core";
 import { parseReport, verifyReport, type DeterministicFacts } from "../src/deterministic.ts";
 import { createFactsStubRunner, stubAnswer } from "../src/stub.ts";
 import { renderTemplate, TEMPLATE_FOOTER } from "../src/templates.ts";

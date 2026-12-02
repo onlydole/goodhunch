@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createStubJevRunner } from "@jev-oss/core";
+import { createStubJevRunner } from "@goodhunch/core";
 import { writeVisualArtifacts } from "../src/artifacts.ts";
 import { main } from "../src/cli.ts";
 import { annotatePng, overlayBoxes, renderSvgOverlay } from "../src/overlay.ts";
@@ -212,7 +212,7 @@ describe("shadow replay", () => {
   });
 
   test("Jev failures count as failed open, not as silent clears", async () => {
-    const { createStubJevRunner } = await import("@jev-oss/core");
+    const { createStubJevRunner } = await import("@goodhunch/core");
     const failing = createStubJevRunner(() => {
       throw new Error("down");
     });

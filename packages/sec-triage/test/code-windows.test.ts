@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { asRecord, createStubJevRunner, type JevRunner } from "@jev-oss/core";
+import { asRecord, createStubJevRunner, type JevRunner } from "@goodhunch/core";
 import { definitionPattern, findDefinitionLine, indexRepo, maskComments, parseReport, verifyReport, type RepoIndex } from "../src/deterministic.ts";
 import { renderTemplate } from "../src/templates.ts";
 import { MAX_WINDOWS, buildCodeWindows, isDeclarationOnly, locateSymbol, planTriage, strongAbsenceEvidence, triageReport } from "../src/triage.ts";

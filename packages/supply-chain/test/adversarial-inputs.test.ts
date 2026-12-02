@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createStubJevRunner, type JevRunner, type Questions, type SystemOneRequest } from "@jev-oss/core";
+import { createStubJevRunner, type JevRunner, type Questions, type SystemOneRequest } from "@goodhunch/core";
 import { createGhActionFetcher, verifyActionBump, type ActionFetcher } from "../src/action-verify.ts";
 import { parseUnifiedDiff } from "../src/diff.ts";
 import { analyzeDiff, classifyCodeFile } from "../src/deterministic.ts";

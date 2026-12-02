@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createStubJevRunner, type JevRunner } from "@jev-oss/core";
+import { createStubJevRunner, type JevRunner } from "@goodhunch/core";
 import { indexRepo, parseReport, verifyReport } from "../src/deterministic.ts";
 import { stubAnswer } from "../src/stub.ts";
 import { triageReport } from "../src/triage.ts";

@@ -1,5 +1,5 @@
 {
-  "name": "@jev-oss/supply-chain",
+  "name": "@goodhunch/supply-chain",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
     "smoke": "bun src/cli.ts smoke"
   },
   "dependencies": {
-    "@jev-oss/core": "workspace:*",
+    "@goodhunch/core": "workspace:*",
     "@typesafe-ai/sdk": "^0.7.0",
     "yaml": "2.9.1"
   }

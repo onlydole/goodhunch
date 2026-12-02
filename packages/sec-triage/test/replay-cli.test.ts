@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createStubJevRunner } from "@jev-oss/core";
+import { createStubJevRunner } from "@goodhunch/core";
 import { main } from "../src/cli.ts";
 import { DEFAULT_FIXTURES_DIR, formatReplay, loadManifest, runReplay } from "../src/replay.ts";
 import { createFactsStubRunner, stubAnswer } from "../src/stub.ts";

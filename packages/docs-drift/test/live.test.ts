@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
-import { createLiveJevRunner } from "@jev-oss/core";
+import { createLiveJevRunner } from "@goodhunch/core";
 import { analyzeDeterministic } from "../src/deterministic.ts";
 import { loadFixtureCase } from "../src/replay.ts";
 import { evaluateTextDrift } from "../src/text-drift.ts";

@@ -1,8 +1,8 @@
-# jev-oss
+# GoodHunch
 
 Maintainers built open source because they love making great software, and right now too many of them spend their evenings sorting through AI-generated security reports, unreviewed dependency bumps, and pull requests that left the docs behind. You shouldn't have to absorb that flood bare-handed, and you shouldn't have to pay a SaaS subscription or hand your PR threads over to chatty bots just to keep up.
 
-`jev-oss` is a set of small, deterministic-first GitHub tools you can run, inspect, and trust, so you can spend your time back on the project itself. Plain code runs every check it can prove on its own. When a call still needs judgment, each tool asks TypeSafe AI's Jev a handful of narrow yes-or-no questions in parallel and gets back probabilities and bounding boxes instead of prose. At $0.042 per million input tokens with free output, running all three checks across 364 real pull requests and security advisories from 12 open source projects cost eleven cents total.
+`GoodHunch` is a set of small, deterministic-first GitHub tools you can run, inspect, and trust, so you can spend your time back on the project itself. Plain code runs every check it can prove on its own. When a call still needs judgment, each tool asks TypeSafe AI's Jev a handful of narrow yes-or-no questions in parallel and gets back probabilities and bounding boxes instead of prose. At $0.042 per million input tokens with free output, running all three checks across 364 real pull requests and security advisories from 12 open source projects cost eleven cents total.
 
 None of these tools posts model-written comments to a GitHub thread. Every run writes structured JSON, fixed Markdown checklists, check annotations, and annotated screenshots.
 
@@ -10,16 +10,16 @@ None of these tools posts model-written comments to a GitHub thread. Every run w
 
 | Package | What it takes off your plate | How Jev helps | On unseen open source repos |
 | --- | --- | --- | --- |
-| [`@jev-oss/docs-drift`](packages/docs-drift) | Pull requests that rename a CLI flag, change a default, or shift a UI button without updating `README.md`, `AGENTS.md`, or embedded screenshots | `noul` checks over matched doc sections plus `box` localization over changed screenshots | Across 200 PRs from Vite, uv, GitHub CLI, FastAPI, Trivy, Biome, Prometheus, and pnpm, 194 stayed quiet with 0 errors and 0 fail-opens for $0.0062 total. Live Chrome captures localized button renames, layout shifts, clipped text, and low contrast for $0.0024. |
-| [`@jev-oss/sec-triage`](packages/sec-triage) | Security reports that cite files, lines, or functions your repository doesn't have, mixed in with real bugs you can't afford to miss | `noul` questions over small code windows from your source files | Across 42 published advisories from Hono, Fastify, Traefik, Vite, Prometheus, and Trivy, sec-triage bounced 0 genuine advisories, placed 95 of 96 code windows on product code, and fast-tracked a Hono CSRF bug in 144 ms for $0.0084 total. |
-| [`@jev-oss/supply-chain`](packages/supply-chain) | Dependabot, Renovate, and GitHub Action bumps that look routine in the PR list but change what installed code does | `noul` questions over filtered package tarball diffs and verified Action source diffs | Stopped all 12 of 12 sanitized historical supply-chain attacks live with 0 auto-merges. Across 122 unseen bot PRs from Vitest, Vite, Biome, Prometheus, and GitHub CLI, Jev cleared 72 of 84 scored PRs for $0.1000 total. |
-| [`@jev-oss/core`](packages/core) | The shared runner, two-threshold router, fail-open and fail-closed guards, shadow replay scorer, and leave-one-out hunk ablation | Shared across all three tools | |
+| [`@goodhunch/docs-drift`](packages/docs-drift) | Pull requests that rename a CLI flag, change a default, or shift a UI button without updating `README.md`, `AGENTS.md`, or embedded screenshots | `noul` checks over matched doc sections plus `box` localization over changed screenshots | Across 200 PRs from Vite, uv, GitHub CLI, FastAPI, Trivy, Biome, Prometheus, and pnpm, 194 stayed quiet with 0 errors and 0 fail-opens for $0.0062 total. Live Chrome captures localized button renames, layout shifts, clipped text, and low contrast for $0.0024. |
+| [`@goodhunch/sec-triage`](packages/sec-triage) | Security reports that cite files, lines, or functions your repository doesn't have, mixed in with real bugs you can't afford to miss | `noul` questions over small code windows from your source files | Across 42 published advisories from Hono, Fastify, Traefik, Vite, Prometheus, and Trivy, sec-triage bounced 0 genuine advisories, placed 95 of 96 code windows on product code, and fast-tracked a Hono CSRF bug in 144 ms for $0.0084 total. |
+| [`@goodhunch/supply-chain`](packages/supply-chain) | Dependabot, Renovate, and GitHub Action bumps that look routine in the PR list but change what installed code does | `noul` questions over filtered package tarball diffs and verified Action source diffs | Stopped all 12 of 12 sanitized historical supply-chain attacks live with 0 auto-merges. Across 122 unseen bot PRs from Vitest, Vite, Biome, Prometheus, and GitHub CLI, Jev cleared 72 of 84 scored PRs for $0.1000 total. |
+| [`@goodhunch/core`](packages/core) | The shared runner, two-threshold router, fail-open and fail-closed guards, shadow replay scorer, and leave-one-out hunk ablation | Shared across all three tools | |
 
-Open [`docs/index.html`](docs/index.html) in a browser for the interactive screenshot drift inspector, real-world eval tables, leave-one-out X-ray attribution, and monthly cost calculator. Read [`eval/README.md`](eval/README.md) and [`eval/scale/README.md`](eval/scale/README.md) for the raw numbers, the catches, and every edge case we hit along the way.
+Open [`docs/index.html`](docs/index.html) (or visit [onlydole.dev/goodhunch](https://onlydole.dev/goodhunch/)) for the interactive UI drift comparison, supply-chain X-ray diff, security triage walkthrough, and 364-item measured cost receipt. Read [`eval/README.md`](eval/README.md) and [`eval/scale/README.md`](eval/scale/README.md) for the raw numbers, the catches, and every edge case we hit along the way.
 
 ## Visual drift in action
 
-Running `@jev-oss/docs-drift` live on `jev-1.14.0` against headless Chrome captures of a dashboard catches a renamed primary button (`p = 0.99`), a layout shift (`p = 1.00`), clipped button text (`p = 0.98`), and low-contrast labels (`p = 0.96`). The unchanged control screen matches by byte hash and skips Jev at $0.00.
+Running `@goodhunch/docs-drift` live on `jev-1.14.0` against headless Chrome captures of a dashboard catches a renamed primary button (`p = 0.99`), a layout shift (`p = 1.00`), clipped button text (`p = 0.98`), and low-contrast labels (`p = 0.96`). The unchanged control screen matches by byte hash and skips Jev at $0.00.
 
 | Renamed button (`p = 0.99`) | Clipped button and contrast regression (`p = 0.98`, `p = 0.96`) |
 | --- | --- |
@@ -81,7 +81,7 @@ Offline tests run against deterministic stubs and real fixture sets, and CI runs
 
 The docs-drift and sec-triage workflows read `TYPESAFE_API_KEY` from GitHub environments restricted to the default branch, so a pull request that edits a workflow file can't touch the key.
 
-`@typesafe-ai/sdk` 0.7.0 fails every response on Bun with `TypeError: Body already used`. `@jev-oss/core` buffers each response body once before handing it to the SDK, and `packages/core/test/live-runner.test.ts` covers that workaround against a local HTTP server. The upstream issue is [typesafe-ai/typesafe-sdk-js#20](https://github.com/typesafe-ai/typesafe-sdk-js/issues/20).
+`@typesafe-ai/sdk` 0.7.0 fails every response on Bun with `TypeError: Body already used`. `@goodhunch/core` buffers each response body once before handing it to the SDK, and `packages/core/test/live-runner.test.ts` covers that workaround against a local HTTP server. The upstream issue is [typesafe-ai/typesafe-sdk-js#20](https://github.com/typesafe-ai/typesafe-sdk-js/issues/20).
 
 ## Repository layout
 

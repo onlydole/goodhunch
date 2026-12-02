@@ -1,6 +1,6 @@
-# @jev-oss/supply-chain
+# @goodhunch/supply-chain
 
-Dependabot and Renovate pull requests are the code maintainers are most likely to merge without reading. A patch bump of a date formatter looks the same in the PR list whether it fixes a timezone bug or starts posting your hostname to a server on import. `@jev-oss/supply-chain` reads the behavioral diff of every dependency PR and exits nonzero when auto-merge should wait for a human.
+Dependabot and Renovate pull requests are the code maintainers are most likely to merge without reading. A patch bump of a date formatter looks the same in the PR list whether it fixes a timezone bug or starts posting your hostname to a server on import. `@goodhunch/supply-chain` reads the behavioral diff of every dependency PR and exits nonzero when auto-merge should wait for a human.
 
 The gate never writes model prose into a GitHub thread. You get a JSON report, a Markdown table in the step summary, check annotations on the exact lines that tripped a rule, and an exit code.
 
@@ -76,7 +76,7 @@ The fixture run exits 2 with `block-and-escalate`, and its x-ray table ranks the
 3. **Two thresholds split the highest behavioral probability.** The routing probability is the maximum across the returned `noul` probabilities. Below `--low` the PR clears, at or above `--high` it blocks, and anything between goes to a human. The defaults are 0.25 and 0.75. Deterministic review findings hold a clear PR at `human-review` without blocking it, so a maintainer can approve the commit. Only a high-probability behavioral answer or a deterministic deny blocks.
 4. **Every Jev failure fails closed.** A timeout, an HTTP error, a missing `TYPESAFE_API_KEY`, or a malformed answer routes to `human-review` with the reason `jev:failed-closed`. A diff too large for the state budget or a package diff the workflow couldn't collect gets the same floor.
 
-`--xray` asks Jev one combined risk `noul` about the diff and then once more with each hunk removed, through `runChunkAblation` from `@jev-oss/core`. The gate ablates at most 8 non-lockfile hunks under a 32,000-character budget, taking hunks with static findings first, and ranks them by the absolute change in probability. With `--xray-on-risk`, the gate only runs ablation when Jev itself raised behavioral risk (`uncertain` or `flag`) and skips it on clean auto-merges, deterministic hard denies, and deterministic-only review floors. An ablation error never changes the decision.
+`--xray` asks Jev one combined risk `noul` about the diff and then once more with each hunk removed, through `runChunkAblation` from `@goodhunch/core`. The gate ablates at most 8 non-lockfile hunks under a 32,000-character budget, taking hunks with static findings first, and ranks them by the absolute change in probability. With `--xray-on-risk`, the gate only runs ablation when Jev itself raised behavioral risk (`uncertain` or `flag`) and skips it on clean auto-merges, deterministic hard denies, and deterministic-only review floors. An ablation error never changes the decision.
 
 ## Results from live Jev
 

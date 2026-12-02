@@ -1,4 +1,4 @@
-import { createStubJevRunner, isRecord, type JevRunner, type Questions, type SystemOneRequest, type SystemOneResult } from "@jev-oss/core";
+import { createStubJevRunner, isRecord, type JevRunner, type Questions, type SystemOneRequest, type SystemOneResult } from "@goodhunch/core";
 import type { BehaviorKey } from "./gate.ts";
 
 export const STUB_MODEL = "stub-heuristic";

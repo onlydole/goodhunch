@@ -2,7 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { asRecord, createStubJevRunner, type JevRunner } from "@jev-oss/core";
+import { asRecord, createStubJevRunner, type JevRunner } from "@goodhunch/core";
 import { indexRepo, loadSecurityPolicy, parseReport, readReportFile, verifyReport } from "../src/deterministic.ts";
 
 export const FIXTURES = join(import.meta.dir, "..", "fixtures");

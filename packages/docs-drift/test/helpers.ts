@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { deflateSync } from "node:zlib";
-import type { JevRunner, JevRunnerOptions, Questions, SystemOneRequest, SystemOneResult } from "@jev-oss/core";
-import { createStubJevRunner } from "@jev-oss/core";
+import type { JevRunner, JevRunnerOptions, Questions, SystemOneRequest, SystemOneResult } from "@goodhunch/core";
+import { createStubJevRunner } from "@goodhunch/core";
 
 export const CASES = join(import.meta.dir, "..", "fixtures", "cases");
 

@@ -575,7 +575,7 @@ export function createGhActionFetcher(options: GhActionFetcherOptions = {}): Act
         redirect: "error",
         headers: {
           Accept: accept ?? "application/vnd.github+json",
-          "User-Agent": "jev-oss-supply-chain",
+          "User-Agent": "goodhunch-supply-chain",
           "X-GitHub-Api-Version": "2022-11-28",
         },
         signal: AbortSignal.timeout(timeoutMs),

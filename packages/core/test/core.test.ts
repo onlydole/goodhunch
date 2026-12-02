@@ -12,7 +12,7 @@ import {
   withDeadline,
 } from "../src/index.ts";
 
-describe("@jev-oss/core routing", () => {
+describe("@goodhunch/core routing", () => {
   test("splits probabilities into clear, uncertain, and flag bands", () => {
     const cfg = { low: 0.3, high: 0.75 };
     expect(decideBand(0.12, cfg).band).toBe("clear");
@@ -31,7 +31,7 @@ describe("@jev-oss/core routing", () => {
   });
 });
 
-describe("@jev-oss/core shadow replay and tie collapse", () => {
+describe("@goodhunch/core shadow replay and tie collapse", () => {
   test("computes recall outside clear, clear rate, precision, and Brier score", () => {
     const report = evaluateShadowReplay(
       [
@@ -63,7 +63,7 @@ describe("@jev-oss/core shadow replay and tie collapse", () => {
   });
 });
 
-describe("@jev-oss/core headers, cost, and xray chunk ablation", () => {
+describe("@goodhunch/core headers, cost, and xray chunk ablation", () => {
   test("builds Danger Zone headers and estimates input-only cost", () => {
     expect(buildDangerZoneHeaders({ enableImages: true, enableLongContext: true })).toEqual({
       "TypeSafe-Danger-Zone-Images": "true",
@@ -101,7 +101,7 @@ describe("@jev-oss/core headers, cost, and xray chunk ablation", () => {
   });
 });
 
-describe("@jev-oss/core withDeadline", () => {
+describe("@goodhunch/core withDeadline", () => {
   test("work that settles after the deadline is discarded", async () => {
     const value = await withDeadline(
       async () => {

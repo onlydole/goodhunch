@@ -1,4 +1,4 @@
-import { asRecord, createStubJevRunner, type JevRunner, type Questions, type SystemOneRequest, type SystemOneResult } from "@jev-oss/core";
+import { asRecord, createStubJevRunner, type JevRunner, type Questions, type SystemOneRequest, type SystemOneResult } from "@goodhunch/core";
 import { Image } from "@typesafe-ai/sdk";
 import { diffImages, regionStats, type DiffRegion } from "./image-diff.ts";
 import { decodePng, type RgbaImage } from "./png.ts";

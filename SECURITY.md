@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-Please don't open a public GitHub issue for a security vulnerability in `jev-oss`, its reusable workflows, or its composite GitHub Actions.
+Please don't open a public GitHub issue for a security vulnerability in `goodhunch`, its reusable workflows, or its composite GitHub Actions.
 
 Use GitHub's Private Vulnerability Reporting on the Security tab of this repository so we can verify the report and prepare a fix before disclosure.
 

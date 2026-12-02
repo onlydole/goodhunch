@@ -1,4 +1,4 @@
-# @jev-oss/sec-triage
+# @goodhunch/sec-triage
 
 Open source maintainers keep getting security reports that cite functions their project doesn't have, stack traces from files that don't exist, and CVSS 9.8 scores with no way to reproduce anything. Every one of those reports still costs a maintainer an evening, because a real vulnerability might be hiding in the pile.
 

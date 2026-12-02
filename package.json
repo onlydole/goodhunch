@@ -1,17 +1,17 @@
 {
-  "name": "jev-oss",
+  "name": "goodhunch",
   "version": "0.1.0",
   "description": "Deterministic-first open source maintainer tools built on TypeSafe AI's Jev System One decision models",
   "license": "MIT",
   "private": true,
   "type": "module",
-  "homepage": "https://onlydole.github.io/jev-oss/",
+  "homepage": "https://onlydole.dev/goodhunch/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/onlydole/jev-oss.git"
+    "url": "https://github.com/onlydole/goodhunch.git"
   },
   "bugs": {
-    "url": "https://github.com/onlydole/jev-oss/issues"
+    "url": "https://github.com/onlydole/goodhunch/issues"
   },
   "workspaces": [
     "packages/*"

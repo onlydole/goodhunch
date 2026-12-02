@@ -2,7 +2,7 @@
 import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { createLiveJevRunner, type JevRunner } from "@jev-oss/core";
+import { createLiveJevRunner, type JevRunner } from "@goodhunch/core";
 import { indexRepo, loadSecurityPolicy, readReportFile, verifyReport, type DeterministicFacts } from "./deterministic.ts";
 import { DEFAULT_FIXTURES_DIR, formatReplay, loadManifest, runReplay } from "./replay.ts";
 import { createFactsStubRunner } from "./stub.ts";

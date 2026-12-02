@@ -1,6 +1,6 @@
 # How docs-drift works
 
-This page holds the full rules behind [`@jev-oss/docs-drift`](../README.md). The README covers the main path.
+This page holds the full rules behind [`@goodhunch/docs-drift`](../README.md). The README covers the main path.
 
 ## Which docs it reads
 
@@ -97,7 +97,7 @@ Docs drift is advisory, so every Jev call fails open. A timeout, an HTTP error, 
 
 ## Shadow replay
 
-`replay` runs every case under `fixtures/cases` through the full pipeline and scores the results against hand labels with `evaluateShadowReplay` from `@jev-oss/core`. `replay --fixtures <dir>` points it at a different set of cases. The fixture set covers four fictional open source projects. Quarry is a static site generator, Beacon is a Go uptime monitor, Lantern is a deploy dashboard, and Tidepool is a rate limiter. Each case holds a real `git diff`, the repo at the PR head, labels, and fresh captures where the case needs them. `src/fixture-screens.ts` renders the sample screenshots, and a test checks the committed PNGs against it pixel for pixel.
+`replay` runs every case under `fixtures/cases` through the full pipeline and scores the results against hand labels with `evaluateShadowReplay` from `@goodhunch/core`. `replay --fixtures <dir>` points it at a different set of cases. The fixture set covers four fictional open source projects. Quarry is a static site generator, Beacon is a Go uptime monitor, Lantern is a deploy dashboard, and Tidepool is a rate limiter. Each case holds a real `git diff`, the repo at the PR head, labels, and fresh captures where the case needs them. `src/fixture-screens.ts` renders the sample screenshots, and a test checks the committed PNGs against it pixel for pixel.
 
 Run `replay` without `--stub` and with `TYPESAFE_API_KEY` set to measure the real model. Reported cost then comes from the token usage each response returns. The xray line shows ablation calls and their cost separately, because `runChunkAblation` reports only a total. The projected line always uses a chars/4 estimate at $0.042 per million input tokens and covers text requests only.
 
@@ -113,7 +113,7 @@ TYPESAFE_API_KEY=... bun packages/docs-drift/src/cli.ts smoke --overlays out/smo
 
 `smoke` sends one text request and one screenshot request to `api.typesafe.ai` from the `lantern-settings-label` fixture, plus a box request when a screenshot check isn't clear. It prints the model, latency, input and output tokens, cost, and request ID for each, and exits 1 when any of those calls fails. `test/live.test.ts` runs a text call, a screenshot call, and a direct box call when the key is set, and `bun test` skips them otherwise.
 
-On Bun, `@typesafe-ai/sdk` 0.7.0 throws `Body already used` on every response, because Bun marks a body used once anything takes a reader, even an unread one. `createLiveJevRunner` in `@jev-oss/core` works around it by reading each response once and handing the SDK a buffered copy with no stream. `packages/core/test/live-runner.test.ts` tests the workaround against a local server, with no key.
+On Bun, `@typesafe-ai/sdk` 0.7.0 throws `Body already used` on every response, because Bun marks a body used once anything takes a reader, even an unread one. `createLiveJevRunner` in `@goodhunch/core` works around it by reading each response once and handing the SDK a buffered copy with no stream. `packages/core/test/live-runner.test.ts` tests the workaround against a local server, with no key.
 
 ## GitHub Action
 
@@ -157,8 +157,8 @@ Use `--fail-on error` to fail the job on deterministic errors, or `--fail-on fla
 ## Library use
 
 ```ts
-import { createLiveJevRunner } from "@jev-oss/core";
-import { loadRepoSnapshot, renderMarkdown, runDocsDrift } from "@jev-oss/docs-drift";
+import { createLiveJevRunner } from "@goodhunch/core";
+import { loadRepoSnapshot, renderMarkdown, runDocsDrift } from "@goodhunch/docs-drift";
 
 const report = await runDocsDrift({
   diff,

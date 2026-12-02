@@ -1,4 +1,4 @@
-import type { BoxCoordinates, DecisionBand } from "@jev-oss/core";
+import type { BoxCoordinates, DecisionBand } from "@goodhunch/core";
 import { toPixelBox, type PixelBox } from "./image-diff.ts";
 import { Canvas, decodePng, encodePng, measureText, type Rgba } from "./png.ts";
 import { readImageSize, VISUAL_CHECK_LABELS, type VisualDriftResult } from "./visual-drift.ts";

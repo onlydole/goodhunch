@@ -3,61 +3,61 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "jev-oss",
+      "name": "goodhunch",
       "devDependencies": {
         "@types/bun": "^1.4.4",
         "typescript": "^5.9.0",
       },
     },
     "packages/core": {
-      "name": "@jev-oss/core",
+      "name": "@goodhunch/core",
       "version": "0.1.0",
       "dependencies": {
         "@typesafe-ai/sdk": "^0.7.0",
       },
     },
     "packages/docs-drift": {
-      "name": "@jev-oss/docs-drift",
+      "name": "@goodhunch/docs-drift",
       "version": "0.1.0",
       "bin": {
         "docs-drift": "./src/cli.ts",
       },
       "dependencies": {
-        "@jev-oss/core": "workspace:*",
+        "@goodhunch/core": "workspace:*",
         "@typesafe-ai/sdk": "^0.7.0",
       },
     },
     "packages/sec-triage": {
-      "name": "@jev-oss/sec-triage",
+      "name": "@goodhunch/sec-triage",
       "version": "0.1.0",
       "bin": {
         "sec-triage": "./src/cli.ts",
       },
       "dependencies": {
-        "@jev-oss/core": "workspace:*",
+        "@goodhunch/core": "workspace:*",
       },
     },
     "packages/supply-chain": {
-      "name": "@jev-oss/supply-chain",
+      "name": "@goodhunch/supply-chain",
       "version": "0.1.0",
       "bin": {
         "jev-supply-chain": "./src/cli.ts",
       },
       "dependencies": {
-        "@jev-oss/core": "workspace:*",
+        "@goodhunch/core": "workspace:*",
         "@typesafe-ai/sdk": "^0.7.0",
         "yaml": "2.9.1",
       },
     },
   },
   "packages": {
-    "@jev-oss/core": ["@jev-oss/core@workspace:packages/core"],
+    "@goodhunch/core": ["@goodhunch/core@workspace:packages/core"],
 
-    "@jev-oss/docs-drift": ["@jev-oss/docs-drift@workspace:packages/docs-drift"],
+    "@goodhunch/docs-drift": ["@goodhunch/docs-drift@workspace:packages/docs-drift"],
 
-    "@jev-oss/sec-triage": ["@jev-oss/sec-triage@workspace:packages/sec-triage"],
+    "@goodhunch/sec-triage": ["@goodhunch/sec-triage@workspace:packages/sec-triage"],
 
-    "@jev-oss/supply-chain": ["@jev-oss/supply-chain@workspace:packages/supply-chain"],
+    "@goodhunch/supply-chain": ["@goodhunch/supply-chain@workspace:packages/supply-chain"],
 
     "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
 

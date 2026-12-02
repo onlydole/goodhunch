@@ -106,11 +106,11 @@ export function runDemo(options: DemoOptions): number {
   };
   mkdirSync(outRoot, { recursive: true });
 
-  log(`jev-oss interactive demo · mode=${live ? "live (api.typesafe.ai)" : "stub (offline)"}`);
+  log(`goodhunch interactive demo · mode=${live ? "live (api.typesafe.ai)" : "stub (offline)"}`);
   log(`Output artifacts directory: ${outRoot}`);
 
   try {
-    banner("1/3  @jev-oss/docs-drift — UI Screenshot & Text Drift");
+    banner("1/3  @goodhunch/docs-drift — UI Screenshot & Text Drift");
     {
       const label = "docs-drift";
       const uiDir = join(root, "demo/ui-drift");
@@ -142,7 +142,7 @@ export function runDemo(options: DemoOptions): number {
       log(`\nAnnotated SVG & PNG overlays written to: ${overlaysDir}`);
     }
 
-    banner("2/3  @jev-oss/sec-triage — Genuine Vulnerability vs AI Slop");
+    banner("2/3  @goodhunch/sec-triage — Genuine Vulnerability vs AI Slop");
     {
       const repoDir = "packages/sec-triage/fixtures/repo";
       for (const [label, file, slug] of [
@@ -174,7 +174,7 @@ export function runDemo(options: DemoOptions): number {
       }
     }
 
-    banner("3/3  @jev-oss/supply-chain — Behavioral Dependency Gate + X-Ray");
+    banner("3/3  @goodhunch/supply-chain — Behavioral Dependency Gate + X-Ray");
     {
       for (const [label, fixture, slug, withXray] of [
         ["Routine npm patch bump (npm-patch-ms)", "packages/supply-chain/fixtures/npm-patch-ms", "benign", false],

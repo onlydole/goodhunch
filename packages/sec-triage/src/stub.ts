@@ -1,4 +1,4 @@
-import { asRecord, createStubJevRunner, type JevRunner, type Questions, type SystemOneRequest, type SystemOneResult } from "@jev-oss/core";
+import { asRecord, createStubJevRunner, type JevRunner, type Questions, type SystemOneRequest, type SystemOneResult } from "@goodhunch/core";
 import { definitionPattern, parseReport, sharedContentTokens, symbolParts } from "./deterministic.ts";
 
 export const STUB_MODEL = "stub-facts-v2";

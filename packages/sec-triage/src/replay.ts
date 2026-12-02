@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { evaluateShadowReplay, type JevRunner, type ShadowReplayMetrics, type ShadowSample } from "@jev-oss/core";
+import { evaluateShadowReplay, type JevRunner, type ShadowReplayMetrics, type ShadowSample } from "@goodhunch/core";
 import { indexRepo, loadSecurityPolicy, readReportFile, verifyReport } from "./deterministic.ts";
 import { DEFAULT_THRESHOLDS, LANES, triageReport, type Lane, type RunMode, type TriageResult } from "./triage.ts";
 

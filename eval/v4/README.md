@@ -29,7 +29,7 @@ Total live Jev spend across all 321 PRs and security reports, 16 recall probes, 
 
 ## Key fixes verified in this pass
 
-### `@jev-oss/docs-drift`
+### `@goodhunch/docs-drift`
 
 - Excluded i18n locale catalogs from `ui_or_usage_string_changed`, removing false key-pairing drift on Headlamp and goose.
 - Scoped Go `FlagSet` helpers to their own registration context so new helpers don't borrow unrelated sibling flags, cutting Headlamp false flags from 5 to 0 and false reviews from 7 to 0.
@@ -38,7 +38,7 @@ Total live Jev spend across all 321 PRs and security reports, 16 recall probes, 
 - Scoped cross-file `env_added` move reconciliation per workspace package and excluded 2-argument `.env("KEY", "val")` setters.
 - Added 4 headless Chrome 960x600 UI screenshots (`demo/capture-ui-screenshots.ts`) and verified live Composable Images plus `box` localization (`p = 0.99` on renamed CTA button, `p = 1.00` on layout shift, `p = 0.98` on clipped text, `p = 0.96` on low-contrast labels, and 0 tokens on the unchanged control).
 
-### `@jev-oss/supply-chain`
+### `@goodhunch/supply-chain`
 
 - Restricted local `git cat-file` blob reads to repo-scoped files, eliminating 91-second partial-clone hangs on package and action compare diffs.
 - Fixed Yarn Classic `npm:` alias target resolution and reconciled dropped alias descriptors across all pairing branches.
@@ -47,7 +47,7 @@ Total live Jev spend across all 321 PRs and security reports, 16 recall probes, 
 - Wired cryptographically verified `.map` blobs through GitHub Action compare diffs bound to the exact verified `(repo, from, to)` bump.
 - Closed two blind spots uncovered by the historical attack suite (`packages/supply-chain/fixtures/historical/`). `SC003` now checks `runs.steps[].uses` structurally inside upstream composite `action.yml` files, and a seventh npm `noul` question (`destructive_filesystem`) caught `hist-destructive-write-no-network` without adding false positives across 100 real bot PRs.
 
-### `@jev-oss/sec-triage`
+### `@goodhunch/sec-triage`
 
 - Unified `checkSymbol` and `locateSymbol` behind comment-aware and string-masked `findDefinitionLine` with balanced TypeScript parameter parsing and Python multiline docstring masking.
 - Excluded uncited test-mock definitions when a symbol exists in product code, while preserving cited tests and shipped `integration/` packages.

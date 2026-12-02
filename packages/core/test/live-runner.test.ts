@@ -94,7 +94,7 @@ describe("live runner transport on Bun", () => {
         questions: { d: noul("q", { true: "yes", false: "no" }) },
       });
       expect(outcome.ok ? null : outcome.error).toBeNull();
-      const { bufferedFetch } = await import("@jev-oss/core");
+      const { bufferedFetch } = await import("@goodhunch/core");
       const res = await bufferedFetch(`http://127.0.0.1:${server.port}/old`);
       expect(res.redirected).toBe(true);
       expect(res.url).toBe(`http://127.0.0.1:${server.port}/v1/systemone`);

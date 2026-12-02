@@ -1,4 +1,4 @@
-import { JEV_INPUT_USD_PER_MILLION, type JevCallMetadata, type JevRunner } from "@jev-oss/core";
+import { JEV_INPUT_USD_PER_MILLION, type JevCallMetadata, type JevRunner } from "@goodhunch/core";
 import { analyzeDeterministic, docsWithErrors, type DeterministicAnalysis } from "./deterministic.ts";
 import type { FileDiff } from "./diff.ts";
 import type { RepoSnapshot } from "./repo.ts";
@@ -62,7 +62,7 @@ export interface CostSummary {
 
 export interface DocsDriftReport {
   readonly schemaVersion: typeof REPORT_SCHEMA_VERSION;
-  readonly tool: "@jev-oss/docs-drift";
+  readonly tool: "@goodhunch/docs-drift";
   readonly mode: RunMode;
   readonly models: readonly string[];
   readonly thresholds: Thresholds;
@@ -258,7 +258,7 @@ export async function runDocsDrift(options: DocsDriftOptions): Promise<DocsDrift
 
   return {
     schemaVersion: REPORT_SCHEMA_VERSION,
-    tool: "@jev-oss/docs-drift",
+    tool: "@goodhunch/docs-drift",
     mode: options.mode,
     models,
     thresholds,

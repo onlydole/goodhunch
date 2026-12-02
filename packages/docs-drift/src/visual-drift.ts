@@ -9,7 +9,7 @@ import {
   type BoxCoordinates,
   type JevCallMetadata,
   type JevRunner,
-} from "@jev-oss/core";
+} from "@goodhunch/core";
 import { diffImages, sha256Hex, type PixelDiff, type PixelDiffOptions } from "./image-diff.ts";
 import { decodePng, isPng, readPngHeader, UnsupportedPngError, validatePng } from "./png.ts";
 import type { Thresholds } from "./text-drift.ts";

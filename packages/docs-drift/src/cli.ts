@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { createLiveJevRunner, type JevRunner } from "@jev-oss/core";
+import { createLiveJevRunner, type JevRunner } from "@goodhunch/core";
 import { writeVisualArtifacts } from "./artifacts.ts";
 import { DEFAULT_THRESHOLDS, runDocsDrift, type DocsDriftReport, type RunMode } from "./pipeline.ts";
 import { parseUnifiedDiff, type FileDiff } from "./diff.ts";

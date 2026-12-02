@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { createStubJevRunner, type JevRunner } from "@jev-oss/core";
+import { createStubJevRunner, type JevRunner } from "@goodhunch/core";
 import { createGhActionFetcher, prefixActionDiff, verifyActionBump, type ActionFetcher } from "../src/action-verify.ts";
 import { main, type CliIo } from "../src/cli.ts";
 import { analyzeDiff, isPureTypeDeclaration } from "../src/deterministic.ts";

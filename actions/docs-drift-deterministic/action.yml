@@ -16,7 +16,7 @@
 
 name: docs-drift deterministic checks
 description: Secretless deterministic docs-drift checks for a pull request, with a job summary, annotations, and a JSON report.
-author: jev-oss
+author: goodhunch
 
 branding:
   icon: book-open

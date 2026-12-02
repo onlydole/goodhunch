@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>jev-oss - Deterministic open source maintainer tools on TypeSafe AI Jev</title>
+  <title>GoodHunch - Deterministic open source maintainer tools on TypeSafe AI Jev</title>
   <meta name="description" content="Plain code runs every deterministic check it can prove, and TypeSafe AI's Jev settles narrow typed questions across pull requests, dependency updates, and security reports." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -595,7 +595,7 @@
   <header>
     <div class="nav">
       <a class="brand" href="#top">
-        <span>jev-oss</span>
+        <span>GoodHunch</span>
         <span class="ver">v0.1.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -604,7 +604,7 @@
         <a class="nav-anchor" href="#sec">Security</a>
         <a class="nav-anchor" href="#adopt">GitHub Actions</a>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
-        <a class="btn-primary" href="https://github.com/onlydole/jev-oss">GitHub</a>
+        <a class="btn-primary" href="https://github.com/onlydole/goodhunch">GitHub</a>
       </nav>
     </div>
   </header>
@@ -632,7 +632,7 @@
     <section class="band" id="drift">
       <div class="band-head">
         <div>
-          <span class="kicker">@jev-oss/docs-drift</span>
+          <span class="kicker">@goodhunch/docs-drift</span>
           <h2>Catch outdated docs and updated UI</h2>
         </div>
         <p class="band-desc">
@@ -668,7 +668,7 @@
     <section class="band" id="supply">
       <div class="band-head">
         <div>
-          <span class="kicker">@jev-oss/supply-chain</span>
+          <span class="kicker">@goodhunch/supply-chain</span>
           <h2>Catch hidden payloads in dependency updates</h2>
         </div>
         <p class="band-desc">
@@ -691,7 +691,7 @@
     <section class="band" id="sec">
       <div class="band-head">
         <div>
-          <span class="kicker">@jev-oss/sec-triage</span>
+          <span class="kicker">@goodhunch/sec-triage</span>
           <h2>Verify security reports against your actual code</h2>
         </div>
         <p class="band-desc">
@@ -724,17 +724,17 @@
 
       <div class="receipt">
         <div class="receipt-item">
-          <span class="kicker">@jev-oss/docs-drift</span>
+          <span class="kicker">@goodhunch/docs-drift</span>
           <div class="r-cost">$0.0062</div>
           <div class="r-desc">200 unseen pull requests across 4 repos, 194 kept quiet</div>
         </div>
         <div class="receipt-item">
-          <span class="kicker">@jev-oss/supply-chain</span>
+          <span class="kicker">@goodhunch/supply-chain</span>
           <div class="r-cost">$0.1000</div>
           <div class="r-desc">122 unseen dependency PRs across 5 repos, 72 of 84 Jev-scored cleared</div>
         </div>
         <div class="receipt-item">
-          <span class="kicker">@jev-oss/sec-triage</span>
+          <span class="kicker">@goodhunch/sec-triage</span>
           <div class="r-cost">$0.0084</div>
           <div class="r-desc">42 unseen security advisories across 4 repos, 0 bounced to reporters</div>
         </div>
@@ -766,7 +766,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: onlydole/jev-oss/.github/workflows/reusable-supply-chain.yml@&lt;SHA&gt;
+    uses: onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@&lt;SHA&gt;
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre></div>
 
@@ -785,7 +785,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/jev-oss/actions/docs-drift-deterministic@&lt;SHA&gt;</pre></div>
+      - uses: onlydole/goodhunch/actions/docs-drift-deterministic@&lt;SHA&gt;</pre></div>
 
         <div class="wf-panel is-hidden" data-panel=".github/workflows/docs-drift-jev.yml"><pre class="code-block" data-adopt-file=".github/workflows/docs-drift-jev.yml">name: docs-drift jev
 on:
@@ -801,7 +801,7 @@ jobs:
       checks: write
       contents: read
       pull-requests: read
-    uses: onlydole/jev-oss/.github/workflows/reusable-docs-drift-jev.yml@&lt;SHA&gt;
+    uses: onlydole/goodhunch/.github/workflows/reusable-docs-drift-jev.yml@&lt;SHA&gt;
     with:
       workflow_run_id: ${{ github.event.workflow_run.id }}
       head_sha: ${{ github.event.workflow_run.head_sha }}
@@ -821,19 +821,19 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: onlydole/jev-oss/.github/workflows/reusable-sec-triage.yml@&lt;SHA&gt;
+    uses: onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@&lt;SHA&gt;
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre></div>
 
         <div class="yaml-note">
-          Replace <code>&lt;SHA&gt;</code> with the pinned commit from <a href="https://github.com/onlydole/jev-oss/blob/main/actions/README.md">actions/README.md</a>.
+          Replace <code>&lt;SHA&gt;</code> with the pinned commit from <a href="https://github.com/onlydole/goodhunch/blob/main/actions/README.md">actions/README.md</a>.
         </div>
       </div>
     </section>
 
     <footer>
       <div>MIT License, built with Bun, TypeScript, and @typesafe-ai/sdk</div>
-      <div><a href="https://github.com/onlydole/jev-oss/blob/main/eval/scale/README.md">Read the full 364-item scale audit</a></div>
+      <div><a href="https://github.com/onlydole/goodhunch/blob/main/eval/scale/README.md">Read the full 364-item scale audit</a></div>
     </footer>
   </main>
 

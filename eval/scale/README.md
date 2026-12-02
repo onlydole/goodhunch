@@ -1,6 +1,6 @@
 # Unseen open source scale audit
 
-Every tool in `jev-oss` passed its own fixtures and regression cohorts before we ran this check. To see how the tools hold up on projects they had never seen during development, we ran all three live on `jev-1.14.0` across 364 real pull requests and published security advisories from 12 active open source repositories.
+Every tool in `goodhunch` passed its own fixtures and regression cohorts before we ran this check. To see how the tools hold up on projects they had never seen during development, we ran all three live on `jev-1.14.0` across 364 real pull requests and published security advisories from 12 active open source repositories.
 
 Total live Jev spend across all 364 items was **$0.1145**.
 
@@ -8,9 +8,9 @@ Total live Jev spend across all 364 items was **$0.1145**.
 
 | Tool | Unseen scope | CLI errors | Fail-open or closed | Latency p50 / p95 | Live spend | Cost per 1,000 items |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `@jev-oss/docs-drift` | 200 PRs across 8 repos | 0 | 0 fail-open | 2.1s / 8.1s | $0.0062 | $0.031 |
-| `@jev-oss/sec-triage` | 42 published GHSAs across 6 repos | 0 | 0 fail-closed | 378ms / 1.0s | $0.0084 | $0.200 |
-| `@jev-oss/supply-chain` | 122 merged bot PRs across 5 repos | 0 | 2 fail-closed | 1.4s / 18.0s | $0.1000 | $0.820 |
+| `@goodhunch/docs-drift` | 200 PRs across 8 repos | 0 | 0 fail-open | 2.1s / 8.1s | $0.0062 | $0.031 |
+| `@goodhunch/sec-triage` | 42 published GHSAs across 6 repos | 0 | 0 fail-closed | 378ms / 1.0s | $0.0084 | $0.200 |
+| `@goodhunch/supply-chain` | 122 merged bot PRs across 5 repos | 0 | 2 fail-closed | 1.4s / 18.0s | $0.1000 | $0.820 |
 
 ## docs-drift on 200 unseen PRs
 

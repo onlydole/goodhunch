@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { JEV_INPUT_USD_PER_MILLION, evaluateShadowReplay, pct, type JevRunner, type ShadowReplayMetrics } from "@jev-oss/core";
+import { JEV_INPUT_USD_PER_MILLION, evaluateShadowReplay, pct, type JevRunner, type ShadowReplayMetrics } from "@goodhunch/core";
 import type { ActionEvidence } from "./action-verify.ts";
 import { markdownCode as code } from "./report.ts";
 import { treeBlobSource, type BlobSource } from "./structure.ts";

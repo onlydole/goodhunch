@@ -1,13 +1,13 @@
-# jev-oss
+# goodhunch
 
 Open source maintainer tooling built on TypeSafe AI's Jev System One decision models through `@typesafe-ai/sdk`.
 
 ## Repository structure
 
-- `packages/core` (`@jev-oss/core`) holds the shared Jev runner, cost estimator, two-threshold router, fail-open and fail-closed guards, shadow replay scoring, and leave-one-out ablation (`xray`).
-- `packages/docs-drift` (`@jev-oss/docs-drift`) checks pull requests for documentation drift and screenshot drift, using Composable Images and `box` localization on `jev-1.14`.
-- `packages/sec-triage` (`@jev-oss/sec-triage`) triages security reports with deterministic path, symbol, and reproduction checks, then small Jev questions about each cited code window.
-- `packages/supply-chain` (`@jev-oss/supply-chain`) gates Dependabot, Renovate, and GitHub Action bumps on their behavioral diff.
+- `packages/core` (`@goodhunch/core`) holds the shared Jev runner, cost estimator, two-threshold router, fail-open and fail-closed guards, shadow replay scoring, and leave-one-out ablation (`xray`).
+- `packages/docs-drift` (`@goodhunch/docs-drift`) checks pull requests for documentation drift and screenshot drift, using Composable Images and `box` localization on `jev-1.14`.
+- `packages/sec-triage` (`@goodhunch/sec-triage`) triages security reports with deterministic path, symbol, and reproduction checks, then small Jev questions about each cited code window.
+- `packages/supply-chain` (`@goodhunch/supply-chain`) gates Dependabot, Renovate, and GitHub Action bumps on their behavioral diff.
 
 ## Project rules
 

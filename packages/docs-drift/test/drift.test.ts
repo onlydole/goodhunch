@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
-import { createStubJevRunner } from "@jev-oss/core";
+import { createStubJevRunner } from "@goodhunch/core";
 import { Image } from "@typesafe-ai/sdk";
 import { analyzeDeterministic } from "../src/deterministic.ts";
 import { Canvas, encodePng } from "../src/png.ts";

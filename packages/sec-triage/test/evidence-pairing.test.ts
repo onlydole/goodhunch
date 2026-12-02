@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { asRecord } from "@jev-oss/core";
+import { asRecord } from "@goodhunch/core";
 import { indexRepo, loadSecurityPolicy, parseReport, verifyReport, type RepoIndex } from "../src/deterministic.ts";
 import { buildCodeWindows, claimProse, impactSection, planTriage, strongAbsenceEvidence, triageReport } from "../src/triage.ts";
 import { byHarm, FIXTURES, git, type NoulValues } from "./helpers.ts";

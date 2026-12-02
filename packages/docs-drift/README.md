@@ -1,4 +1,4 @@
-# @jev-oss/docs-drift
+# @goodhunch/docs-drift
 
 A pull request renames `--out-dir` to `--output`, and `README.md:14` still shows `quarry build --out-dir public`. Another PR renames the save button on a settings page, and the screenshot in `docs/settings.md` still shows the old label. The PR diff shows the code change and leaves out the docs it made wrong. `docs-drift` reads the PR diff, checks `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, and Markdown under `docs/`, and compares the screenshots those docs embed against fresh captures of the same UI.
 
@@ -52,7 +52,7 @@ Run the replay from the repo root, with no API key, to send 13 fixture pull requ
    | `command_behavior_changed` | Does the section document `subject` and state a rule directly contradicted by `after_lines`? |
 
 3. **Screenshots go through a pixel diff before Jev.** `src/visual-drift.ts` hashes each stored screenshot and its fresh capture, and skips Jev when they're identical or when a same-size PNG pair differs in 0.05% of pixels or fewer. The rest go to `jev-preview` as Composable Images through `withAssets` with the `TypeSafe-Danger-Zone-Images: true` header, with four `noul` questions about layout shift, changed labels, truncated text, and lost contrast. Eligible checks that don't route to `clear` share a second request with `box` questions over the fresh capture, and a box can still come back missing or invalid. A `box` answer always returns a location, so the `noul` probability decides the band and the box only points at the spot. Box localization for the layout and label checks needs pixel-diff regions, which come only from two PNGs with the same dimensions.
-4. **Two thresholds route every score.** The router in `@jev-oss/core` sends a routing score under 0.30 to `clear`, 0.75 or higher to `flag`, and anything between to `uncertain`, which the replay counts as `review`. Each individual `noul` answer is a probability, while the combined `min` and `max` numbers are routing scores. The highest combined check score decides a doc's band. Change the cutoffs with `--low` and `--high`.
+4. **Two thresholds route every score.** The router in `@goodhunch/core` sends a routing score under 0.30 to `clear`, 0.75 or higher to `flag`, and anything between to `uncertain`, which the replay counts as `review`. Each individual `noul` answer is a probability, while the combined `min` and `max` numbers are routing scores. The highest combined check score decides a doc's band. Change the cutoffs with `--low` and `--high`.
 5. **Jev failures fail open and say so.** Docs drift is advisory, so a timeout, an HTTP error, or a probability outside `[0, 1]` routes that doc to `clear`, records the error, logs a line, and lists the doc under **Failed open** in the report.
 
 [How it works](docs/how-it-works.md) has the full finding table, candidate rules, `--xray` ablation, overlay output, and failure rules.

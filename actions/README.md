@@ -1,6 +1,6 @@
-# Adopt the jev-oss tools in your repository
+# Adopt the goodhunch tools in your repository
 
-This guide adds docs-drift, sec-triage, and supply-chain to any open source repository on github.com. docs-drift takes two short workflow files, and the other tools take one each. You don't copy any tool code, because every workflow calls an action or a reusable workflow from `onlydole/jev-oss` at a commit you pin.
+This guide adds docs-drift, sec-triage, and supply-chain to any open source repository on github.com. docs-drift takes two short workflow files, and the other tools take one each. You don't copy any tool code, because every workflow calls an action or a reusable workflow from `onlydole/goodhunch` at a commit you pin.
 
 | Tool | You add | It calls | Needs the key |
 | --- | --- | --- | --- |
@@ -13,10 +13,10 @@ None of these workflows posts model-generated prose. The workflows write job sum
 
 ## Before you start
 
-Pick the jev-oss commit you want to run and copy its full 40-character SHA.
+Pick the goodhunch commit you want to run and copy its full 40-character SHA.
 
 ```sh
-git ls-remote https://github.com/onlydole/jev-oss refs/heads/main
+git ls-remote https://github.com/onlydole/goodhunch refs/heads/main
 ```
 
 Replace `<SHA>` in every snippet below with that value. A tag or a branch name can move, and a full SHA can't. The reusable workflows check out the tool from the same commit you pin, so one SHA pins both the workflow and the code that runs next to your key.
@@ -43,7 +43,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/jev-oss/actions/docs-drift-deterministic@<SHA>
+      - uses: onlydole/goodhunch/actions/docs-drift-deterministic@<SHA>
 ```
 
 The action writes the checklist to the job summary, prints annotations on the diff, and sets two outputs. `has_errors` is `true` when a deterministic check found an error, and `report_path` is the JSON report on the runner. The action's inputs are `repo`, `base`, `exclude`, `fail-on`, and `bun-version`, and the defaults fit the workflow above.
@@ -65,7 +65,7 @@ jobs:
       checks: write
       contents: read
       pull-requests: read
-    uses: onlydole/jev-oss/.github/workflows/reusable-docs-drift-jev.yml@<SHA>
+    uses: onlydole/goodhunch/.github/workflows/reusable-docs-drift-jev.yml@<SHA>
     with:
       workflow_run_id: ${{ github.event.workflow_run.id }}
       head_sha: ${{ github.event.workflow_run.head_sha }}
@@ -106,7 +106,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: onlydole/jev-oss/.github/workflows/reusable-sec-triage.yml@<SHA>
+    uses: onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@<SHA>
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
 ```
@@ -142,7 +142,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: onlydole/jev-oss/.github/workflows/reusable-supply-chain.yml@<SHA>
+    uses: onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@<SHA>
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
 ```

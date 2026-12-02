@@ -9,7 +9,7 @@ import {
   type JevRunner,
   type NamedChunk,
   type NoulQuestion,
-} from "@jev-oss/core";
+} from "@goodhunch/core";
 import type { ContentValue } from "@typesafe-ai/sdk";
 import { parseActionRepo, verifyActionBump, type ActionEvidence, type ActionFetcher } from "./action-verify.ts";
 import { addedLines, hunkPatchText, parseUnifiedDiff, type DiffFile, type DiffLine } from "./diff.ts";
@@ -251,7 +251,7 @@ export type XraySection =
 
 export interface GateReport {
   readonly schemaVersion: 1;
-  readonly tool: "@jev-oss/supply-chain";
+  readonly tool: "@goodhunch/supply-chain";
   readonly mode: string;
   readonly decision: RiskTier;
   readonly exitCode: 0 | 1 | 2;
@@ -1015,7 +1015,7 @@ export async function runGate(params: RunGateParams): Promise<GateReport> {
 
   return {
     schemaVersion: 1,
-    tool: "@jev-oss/supply-chain",
+    tool: "@goodhunch/supply-chain",
     mode: params.mode,
     decision,
     exitCode: clearedBy !== null ? 0 : EXIT_CODES[decision],

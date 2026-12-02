@@ -1,6 +1,6 @@
 # How the supply-chain gate works
 
-This page holds the full rules, the mechanism detail, and the complete list of limits behind [`@jev-oss/supply-chain`](../README.md). The README covers the main path.
+This page holds the full rules, the mechanism detail, and the complete list of limits behind [`@goodhunch/supply-chain`](../README.md). The README covers the main path.
 
 ## Whole-file checks
 
@@ -88,7 +88,7 @@ Usage errors exit 64.
 
 ## Hunk ablation
 
-`--xray` runs a leave-one-hunk-out ablation through `runChunkAblation` from `@jev-oss/core`. The gate asks Jev one combined risk `noul` about the diff, then again with each hunk removed. The gate prefers non-lockfile hunks, orders them by priority, and ablates at most 8 hunks under a 32,000-character budget. Any remaining hunks go into `omittedHunks`. When the baseline fails, the gate sends no per-hunk requests. Every ablated call runs in parallel and sets `TypeSafe-Danger-Zone-Long-Context: true` whenever the ablation payload reaches 48,000 characters. `runChunkAblation` ranks the hunks by the absolute change in probability, so the top row is the hunk a reviewer should open first.
+`--xray` runs a leave-one-hunk-out ablation through `runChunkAblation` from `@goodhunch/core`. The gate asks Jev one combined risk `noul` about the diff, then again with each hunk removed. The gate prefers non-lockfile hunks, orders them by priority, and ablates at most 8 hunks under a 32,000-character budget. Any remaining hunks go into `omittedHunks`. When the baseline fails, the gate sends no per-hunk requests. Every ablated call runs in parallel and sets `TypeSafe-Danger-Zone-Long-Context: true` whenever the ablation payload reaches 48,000 characters. `runChunkAblation` ranks the hunks by the absolute change in probability, so the top row is the hunk a reviewer should open first.
 
 With `--xray`, the gate runs ablation on every PR. With `--xray-on-risk`, which the workflow passes, the gate runs ablation only when Jev itself returned `uncertain` or `flag`. Clean auto-merges, deterministic hard denies, and deterministic-only review floors skip ablation because deterministic findings point at the exact lines. The gate also skips ablation when no Jev runner is configured.
 

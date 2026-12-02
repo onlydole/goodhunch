@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { createLiveJevRunner, type JevRunner } from "@jev-oss/core";
+import { createLiveJevRunner, type JevRunner } from "@goodhunch/core";
 import { parseUnifiedDiff } from "./diff.ts";
 import { analyzeDiff } from "./deterministic.ts";
 import { createGhActionFetcher, parseActionRepo, type ActionEvidence } from "./action-verify.ts";

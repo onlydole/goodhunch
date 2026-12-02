@@ -8,7 +8,7 @@ import {
   type JevRunner,
   type ShadowReplayMetrics,
   type TieCollapseReport,
-} from "@jev-oss/core";
+} from "@goodhunch/core";
 import { DEFAULT_THRESHOLDS, runDocsDrift, type CostSummary, type DocsDriftReport, type RunMode } from "./pipeline.ts";
 import { loadRepoSnapshot, type RepoSnapshot } from "./repo.ts";
 import type { Thresholds } from "./text-drift.ts";

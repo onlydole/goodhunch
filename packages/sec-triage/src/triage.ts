@@ -15,7 +15,7 @@ import {
   type Questions,
   type SystemOneRequest,
   type XrayAblationResult,
-} from "@jev-oss/core";
+} from "@goodhunch/core";
 import {
   codeFileRank,
   findDefinitionLine,

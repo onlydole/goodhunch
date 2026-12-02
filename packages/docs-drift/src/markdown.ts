@@ -1,4 +1,4 @@
-import type { NamedChunk } from "@jev-oss/core";
+import type { NamedChunk } from "@goodhunch/core";
 import type { RepoSnapshot } from "./repo.ts";
 
 export function isDocPath(path: string): boolean {

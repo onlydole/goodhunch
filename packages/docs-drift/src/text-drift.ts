@@ -7,7 +7,7 @@ import {
   type JevCallMetadata,
   type JevRunner,
   type Questions,
-} from "@jev-oss/core";
+} from "@goodhunch/core";
 import type { ContentValue, NoulQuestion } from "@typesafe-ai/sdk";
 import type { CandidateReason } from "./deterministic.ts";
 import { splitSections } from "./markdown.ts";

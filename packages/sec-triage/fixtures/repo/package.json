@@ -3,5 +3,5 @@
   "version": "2.3.1",
   "private": true,
   "type": "module",
-  "description": "Fixture project for @jev-oss/sec-triage. A tiny static file and preferences server with deliberately planted bugs."
+  "description": "Fixture project for @goodhunch/sec-triage. A tiny static file and preferences server with deliberately planted bugs."
 }

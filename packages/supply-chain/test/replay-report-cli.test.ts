@@ -50,7 +50,7 @@ describe("shadow replay", () => {
   });
 
   test("tie collapse warns when probabilities pile onto one value", async () => {
-    const flat = (await import("@jev-oss/core")).createStubJevRunner((request) => {
+    const flat = (await import("@goodhunch/core")).createStubJevRunner((request) => {
       const answers: Record<string, unknown> = {};
       for (const [name, q] of Object.entries(request.questions)) {
         if (q.type === "noul") answers[name] = { type: "noul", noul: 0.5 };

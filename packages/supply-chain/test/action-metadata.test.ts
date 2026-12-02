@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { createStubJevRunner, type JevRunner } from "@jev-oss/core";
+import { createStubJevRunner, type JevRunner } from "@goodhunch/core";
 import { prefixActionDiff, verifyActionBump, type ActionCompareFile, type ActionFetcher } from "../src/action-verify.ts";
 import { main, type CliIo } from "../src/cli.ts";
 import { analyzeDiff } from "../src/deterministic.ts";

@@ -1,6 +1,6 @@
 # Real-world evaluation
 
-Fixtures you write next to a tool only prove the plumbing works. They don't tell you what happens when the code meets a messy monorepo, a half-baked security report, or a 40-package Renovate PR. Every check in `jev-oss` went through four rounds of live `jev-1.14.0` testing on real open source history, followed by an unseen 364-item scale audit across 12 new repositories.
+Fixtures you write next to a tool only prove the plumbing works. They don't tell you what happens when the code meets a messy monorepo, a half-baked security report, or a 40-package Renovate PR. Every check in `goodhunch` went through four rounds of live `jev-1.14.0` testing on real open source history, followed by an unseen 364-item scale audit across 12 new repositories.
 
 - [`scale/README.md`](scale/README.md) records the unseen-repo scale audit across 200 PRs (`docs-drift`), 42 published advisories (`sec-triage`), and 122 merged bot PRs (`supply-chain`) for $0.1145 total.
 - [`v4/README.md`](v4/README.md) records the regression verification across the earlier 321-item Context7, CNCF, AAIF, and curl cohorts, plus 12 sanitized historical supply-chain attacks and 4 headless Chrome UI captures.
