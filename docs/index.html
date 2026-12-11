@@ -763,7 +763,7 @@
           <h2>Clear status in the merge box, inline pointers on the diff</h2>
         </div>
         <p class="band-desc">
-          Drop GoodHunch into any workflow with no GitHub App to install. Coming in v1.1.0, commit statuses summarize the result directly in the merge box, named check runs hold the full checklist and annotations, and opt-in inline comments anchor to diff lines with 1-click rename suggestions and auto-resolve once fixed.
+          Drop GoodHunch into any workflow with no GitHub App to install. Commit statuses summarize the result directly in the merge box, named check runs hold the full checklist and annotations, and opt-in inline comments anchor to diff lines with 1-click rename suggestions and resolve once fixed.
         </p>
       </div>
 
@@ -952,16 +952,16 @@
 
       <div class="action-grid">
         <div class="action-card">
-          <code>onlydole/goodhunch@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0</code>
-          <p>Drop-in docs-drift GitHub Action. Runs secretless deterministic checks in v1.0.0, with optional Jev scoring, commit statuses, named check runs, and inline review comments arriving in v1.1.0.</p>
+          <code>onlydole/goodhunch@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0</code>
+          <p>Drop-in docs-drift GitHub Action with secretless deterministic checks, optional Jev scoring, commit statuses, named check runs, and inline review comments.</p>
         </div>
         <div class="action-card">
-          <code>onlydole/goodhunch/actions/supply-chain@0000000000000000000000000000000000000000 # v1.1.0, placeholder SHA until release</code>
-          <p>Coming in v1.1.0. Drop-in dependency gate action with parallel tarball diffing, commit statuses, named check runs, and opt-in inline diff comments.</p>
+          <code>onlydole/goodhunch/actions/supply-chain@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0</code>
+          <p>Drop-in dependency gate action with parallel tarball diffing, commit statuses, named check runs, and opt-in inline diff comments.</p>
         </div>
         <div class="action-card">
-          <code>onlydole/goodhunch/actions/sec-triage@0000000000000000000000000000000000000000 # v1.1.0, placeholder SHA until release</code>
-          <p>Coming in v1.1.0. Drop-in security report router action that labels issues fail-closed and keeps full maintainer analysis off public job summaries by default.</p>
+          <code>onlydole/goodhunch/actions/sec-triage@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0</code>
+          <p>Drop-in security report router action that labels issues fail-closed and keeps full maintainer analysis off public job summaries by default.</p>
         </div>
       </div>
 
@@ -991,7 +991,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
+    uses: onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre></div>
 
@@ -1010,7 +1010,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/goodhunch/actions/docs-drift-deterministic@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0</pre></div>
+      - uses: onlydole/goodhunch/actions/docs-drift-deterministic@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0</pre></div>
 
         <div class="wf-panel is-hidden" id="wf-panel-2" role="tabpanel" aria-labelledby="wf-tab-2" tabindex="0" data-panel=".github/workflows/docs-drift-jev.yml"><pre class="code-block" data-adopt-file=".github/workflows/docs-drift-jev.yml">name: docs-drift jev
 on:
@@ -1026,7 +1026,7 @@ jobs:
       checks: write
       contents: write
       pull-requests: write
-    uses: onlydole/goodhunch/.github/workflows/reusable-docs-drift-jev.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
+    uses: onlydole/goodhunch/.github/workflows/reusable-docs-drift-jev.yml@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0
     with:
       workflow_run_id: ${{ github.event.workflow_run.id }}
       head_sha: ${{ github.event.workflow_run.head_sha }}
@@ -1046,12 +1046,12 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
+    uses: onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}</pre></div>
 
         <div class="yaml-note">
-          Published snippets pin the full commit SHA for <code>v1.0.0</code>. The all-zero SHA is a placeholder for new <code>v1.1.0</code> actions until that release is cut. See <a href="https://github.com/onlydole/goodhunch/blob/main/actions/README.md">actions/README.md</a> for every input and option.
+          Every snippet above pins the full commit SHA for <code>v1.1.0</code>. See <a href="https://github.com/onlydole/goodhunch/blob/main/actions/README.md">actions/README.md</a> for every input and option.
         </div>
       </div>
     </section>

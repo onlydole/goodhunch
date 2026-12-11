@@ -73,24 +73,24 @@ Set `TYPESAFE_API_KEY` and drop `--stub`, or pass `--live` to `supply-chain`, to
 
 ## Use it
 
-GoodHunch ships as one repository with one GitHub Marketplace action, three sub-path composite actions, and four reusable workflows. Pin each by a full commit SHA with the version in a comment. Existing targets pin the `v1.0.0` release commit, while new `v1.1.0` targets use the all-zero placeholder SHA until `v1.1.0` is cut.
+GoodHunch ships as one repository with one GitHub Marketplace action, three sub-path composite actions, and four reusable workflows. Pin each by a full commit SHA with the version in a comment. Every target below pins the `v1.1.0` release commit.
 
 | What | Runs | Needs the key | `uses` line |
 | --- | --- | --- | --- |
-| [GoodHunch docs-drift check](https://github.com/marketplace/actions/goodhunch-docs-drift-check), the Marketplace listing | docs-drift as a step, secretless in `v1.0.0` (next release `v1.1.0` adds optional Jev, commit status, check run, and inline review comments) | Optional | `onlydole/goodhunch@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0` |
-| docs-drift deterministic, a sub-path action | Strict secretless stage 1 check as a step | No | `onlydole/goodhunch/actions/docs-drift-deterministic@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0` |
-| supply-chain, a sub-path action | Behavioral dependency gate as a step, with commit status, check run, and opt-in inline review comments (unreleased, ships in `v1.1.0`) | Optional (fails closed without it) | `onlydole/goodhunch/actions/supply-chain@0000000000000000000000000000000000000000 # v1.1.0, placeholder SHA until release` |
-| sec-triage, a sub-path action | Security report triage and labeling as a step (unreleased, ships in `v1.1.0`) | Optional (fails closed without it) | `onlydole/goodhunch/actions/sec-triage@0000000000000000000000000000000000000000 # v1.1.0, placeholder SHA until release` |
-| docs-drift stage 2, a reusable workflow | Fork-isolated Jev text and screenshot checks as a job | Yes | `onlydole/goodhunch/.github/workflows/reusable-docs-drift-jev.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0` |
-| docs-drift prune, a reusable workflow | Deletes old screenshot run refs as a job | No | `onlydole/goodhunch/.github/workflows/reusable-docs-drift-prune.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0` |
-| sec-triage, a reusable workflow | Fork-isolated security report triage as a job | Yes | `onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0` |
-| supply-chain, a reusable workflow | Fork-isolated dependency bot gate as a job | Yes | `onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0` |
+| [GoodHunch docs-drift check](https://github.com/marketplace/actions/goodhunch-docs-drift-check), the Marketplace listing | docs-drift as a step, with optional Jev, commit status, check run, and inline review comments | Optional | `onlydole/goodhunch@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0` |
+| docs-drift deterministic, a sub-path action | Strict secretless stage 1 check as a step | No | `onlydole/goodhunch/actions/docs-drift-deterministic@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0` |
+| supply-chain, a sub-path action | Behavioral dependency gate as a step, with commit status, check run, and opt-in inline review comments | Optional (fails closed without it) | `onlydole/goodhunch/actions/supply-chain@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0` |
+| sec-triage, a sub-path action | Security report triage and labeling as a step | Optional (fails closed without it) | `onlydole/goodhunch/actions/sec-triage@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0` |
+| docs-drift stage 2, a reusable workflow | Fork-isolated Jev text and screenshot checks as a job | Yes | `onlydole/goodhunch/.github/workflows/reusable-docs-drift-jev.yml@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0` |
+| docs-drift prune, a reusable workflow | Deletes old screenshot run refs as a job | No | `onlydole/goodhunch/.github/workflows/reusable-docs-drift-prune.yml@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0` |
+| sec-triage, a reusable workflow | Fork-isolated security report triage as a job | Yes | `onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0` |
+| supply-chain, a reusable workflow | Fork-isolated dependency bot gate as a job | Yes | `onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0` |
 
-Use the composite actions (`v1.1.0`) when you want a single workflow file with commit statuses (`goodhunch/docs-drift`, `goodhunch/supply-chain`), named check runs (`GoodHunch / docs-drift`, `GoodHunch / supply-chain`), and opt-in inline PR review comments that deduplicate and auto-resolve when fixed. Use the reusable workflows on public repositories that accept untrusted fork pull requests and need a protected default-branch environment to hold `TYPESAFE_API_KEY`. The calling job has to grant every permission a reusable workflow's jobs ask for, even for a job that skips, or the run ends in `startup_failure`. docs-drift stage 2 needs `actions: read`, `checks: write`, `contents: write`, and `pull-requests: write`. sec-triage needs `contents: read` and `issues: write`. supply-chain needs `contents: read` and `pull-requests: write`. The prune workflow needs `contents: write`.
+Use the composite actions when you want a single workflow file with commit statuses (`goodhunch/docs-drift`, `goodhunch/supply-chain`), named check runs (`GoodHunch / docs-drift`, `GoodHunch / supply-chain`), and opt-in inline PR review comments that deduplicate and mark fixed threads resolved. Use the reusable workflows on public repositories that accept untrusted fork pull requests and need a protected default-branch environment to hold `TYPESAFE_API_KEY`. The calling job has to grant every permission a reusable workflow's jobs ask for, even for a job that skips, or the run ends in `startup_failure`. docs-drift stage 2 needs `actions: read`, `checks: write`, `contents: write`, and `pull-requests: write`. sec-triage needs `contents: read` and `issues: write`. supply-chain needs `contents: read` and `pull-requests: write`. The prune workflow needs `contents: write`.
 
 No GitHub App is required. With `GITHUB_TOKEN`, GitHub always stamps `github-actions[bot]` as the comment author, so GoodHunch identifies itself through its commit status context, named check run, and fixed `GoodHunch` comment header. Teams that want a custom avatar can pass a bot token via `github-token`.
 
-The smallest setup runs the published `v1.0.0` Marketplace action on every pull request with no key. Once `v1.1.0` is released, swap in the `v1.1.0` commit SHA and add `checks: write` and `statuses: write` to publish named check runs and commit statuses.
+The smallest setup runs the Marketplace action on every pull request with no key. Add `checks: write` and `statuses: write` to publish named check runs and commit statuses, and `pull-requests: write` for inline review comments or a sticky summary comment.
 
 ```yaml
 name: docs-drift
@@ -106,7 +106,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/goodhunch@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
+      - uses: onlydole/goodhunch@d1d0e53413269da848e4cc4b0ba8565beb6bb93c # v1.1.0
 ```
 
 ## Drop the checks into your own repository

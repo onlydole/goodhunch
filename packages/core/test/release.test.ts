@@ -174,7 +174,13 @@ interface WorkflowJob {
   readonly needs?: string | readonly string[];
   readonly if?: string;
   readonly permissions?: Record<string, string>;
-  readonly steps: readonly { readonly name?: string; readonly uses?: string; readonly run?: string; readonly env?: Record<string, string> }[];
+  readonly steps: readonly {
+    readonly name?: string;
+    readonly uses?: string;
+    readonly run?: string;
+    readonly with?: Record<string, unknown>;
+    readonly env?: Record<string, string>;
+  }[];
 }
 const workflowText = readFileSync(join(ROOT, ".github", "workflows", "release.yml"), "utf8");
 const workflow = Bun.YAML.parse(workflowText) as {
@@ -222,7 +228,11 @@ describe(".github/workflows/release.yml", () => {
     ]) {
       expect(runs).toContain(command);
     }
-    expect(workflowText).toContain("ref: ${{ needs.plan.outputs.sha }}");
+    expect(ci.steps[0]?.with).toMatchObject({
+      ref: "${{ needs.plan.outputs.sha }}",
+      "fetch-depth": 0,
+      "persist-credentials": false,
+    });
   });
 
   test("pins every action by full SHA and passes expressions to scripts only through env", () => {
