@@ -1,21 +1,21 @@
 diff --git a/package-lock.json b/package-lock.json
-index f0e804191e9dabae62c3d5d163f4aefba5fdb686..837105a23827831a94c15291e30d3f91aff09296 100644
+index 460718d52969864e64681695313609e90f6561b8..5aca3261e9af1947374ef59f1fe6d68ec68fe99a 100644
 --- a/package-lock.json
 +++ b/package-lock.json
 @@ -14,9 +14,9 @@
        }
      },
      "node_modules/nanoid": {
--      "version": "3.3.7",
--      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.7.tgz",
--      "integrity": "sha512-eSRppjcPIatRIMC1U6UngP8XFcz8MQWGQdt1MTBQ7NaAmvXDfvNxbvWV3x2y6CdEUciCSsDHDQZbhYaB8QEo2g==",
-+      "version": "3.3.8",
-+      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.8.tgz",
-+      "integrity": "sha512-WNLf5Sd8oZxOm+TzppcYk8gVOgP+l58xNy58D0nbUnOxOWRWvlcCV4kUF7ltmI6PsrLl/BgKEyS4mqsGChFN0w==",
-       "license": "MIT",
-       "bin": {
-         "nanoid": "bin/nanoid.cjs"
-@@ -26,9 +26,9 @@
+-      "version": "3.3.18",
+-      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.18.tgz",
+-      "integrity": "sha512-DTg4MJbGMWkfi6VZFdNt2/caMbQy4Ou+Op/hJQvGEWcnVfoA1QA+xzRKAzw9jD6+GVOOeYr/mIcuDSdug6F6+w==",
++      "version": "3.3.20",
++      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz",
++      "integrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
+       "funding": [
+         {
+           "type": "github",
+@@ -32,9 +32,9 @@
        }
      },
      "node_modules/picocolors": {
