@@ -5,20 +5,20 @@
     "": {
       "name": "goodhunch",
       "devDependencies": {
-        "@types/bun": "^1.4.4",
+        "@types/bun": "^1.5.0",
         "typescript": "^5.9.0",
       },
     },
     "packages/core": {
       "name": "@goodhunch/core",
-      "version": "0.1.0",
+      "version": "1.1.3",
       "dependencies": {
         "@typesafe-ai/sdk": "^0.7.0",
       },
     },
     "packages/docs-drift": {
       "name": "@goodhunch/docs-drift",
-      "version": "0.1.0",
+      "version": "1.1.3",
       "bin": {
         "docs-drift": "./src/cli.ts",
       },
@@ -29,7 +29,7 @@
     },
     "packages/sec-triage": {
       "name": "@goodhunch/sec-triage",
-      "version": "0.1.0",
+      "version": "1.1.3",
       "bin": {
         "sec-triage": "./src/cli.ts",
       },
@@ -39,7 +39,7 @@
     },
     "packages/supply-chain": {
       "name": "@goodhunch/supply-chain",
-      "version": "0.1.0",
+      "version": "1.1.3",
       "bin": {
         "jev-supply-chain": "./src/cli.ts",
       },
@@ -59,13 +59,13 @@
 
     "@goodhunch/supply-chain": ["@goodhunch/supply-chain@workspace:packages/supply-chain"],
 
-    "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
+    "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
     "@types/node": ["@types/node@26.6.11", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ=="],
 
     "@typesafe-ai/sdk": ["@typesafe-ai/sdk@0.7.0", "", {}, "sha512-Yg3OZArCQMJx98ut8QVkhx3rFo9ON7pz8Hjzv8c3FGz69Sk8jYftLOlz+Wf6kq6jol/1m08aBnjRAzJr2x3GoQ=="],
 
-    "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
+    "bun-types": ["bun-types@1.5.0", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="],
 
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
