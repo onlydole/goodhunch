@@ -164,7 +164,7 @@ describe("cli", () => {
     const io = captureIo();
     expect(await main(["bumps", "--diff", fixturePath("renovate-lock-maintenance", "pr.diff")], io)).toBe(0);
     expect(io.out.join("")).toBe(
-      "nanoid@3.3.7 nanoid@3.3.8 sha512-eSRppjcPIatRIMC1U6UngP8XFcz8MQWGQdt1MTBQ7NaAmvXDfvNxbvWV3x2y6CdEUciCSsDHDQZbhYaB8QEo2g== sha512-WNLf5Sd8oZxOm+TzppcYk8gVOgP+l58xNy58D0nbUnOxOWRWvlcCV4kUF7ltmI6PsrLl/BgKEyS4mqsGChFN0w==\n" +
+      "nanoid@3.3.18 nanoid@3.3.20 sha512-DTg4MJbGMWkfi6VZFdNt2/caMbQy4Ou+Op/hJQvGEWcnVfoA1QA+xzRKAzw9jD6+GVOOeYr/mIcuDSdug6F6+w== sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==\n" +
         "picocolors@1.1.0 picocolors@1.1.1 sha512-TQ92mBOW0l3LeMeyLV6mzy/kWr8lkd/hp3mTg7wYK7zJhuBStmGMBG0BdeDZS/dZx1IukaX6Bk11zcln25o1Aw== sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==\n",
     );
     const multi = captureIo();
@@ -177,7 +177,7 @@ describe("cli", () => {
     expect(multi.out.join("")).toBe("ms@2.1.2 ms@2.1.3 sha1-AAAA,sha512-BBBB sha512-CCCC\n");
     const limited = captureIo();
     expect(await main(["bumps", "--limit", "1", "--diff", fixturePath("renovate-lock-maintenance", "pr.diff")], limited)).toBe(3);
-    expect(limited.out.join("")).toStartWith("nanoid@3.3.7 nanoid@3.3.8 sha512-");
+    expect(limited.out.join("")).toStartWith("nanoid@3.3.18 nanoid@3.3.20 sha512-");
   });
 
   test("gate --incomplete pauses an otherwise clean bump", async () => {
